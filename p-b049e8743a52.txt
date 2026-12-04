@@ -318,7 +318,7 @@ index 29fa4da..2f3689e 100644
              </Pressable>
            </View>
 diff --git a/frontend/app/for-the-rooms/[key].tsx b/frontend/app/for-the-rooms/[key].tsx
-index 044a69f..dd16a98 100644
+index 044a69f..e61b8e1 100644
 --- a/frontend/app/for-the-rooms/[key].tsx
 +++ b/frontend/app/for-the-rooms/[key].tsx
 @@ -1,3 +1,5 @@
@@ -424,6 +424,15 @@ index 044a69f..dd16a98 100644
                ) : null}
                <Text style={[styles.btnText, on && styles.btnTextOn]}>{x.name}</Text>
              </Pressable>
+@@ -198,7 +208,7 @@ function ButtonGroup({ page, entries, inCard }: { page: string; entries: Entry[]
+         })}
+         {shown.length < entries.length ? (
+           <Pressable onPress={() => setAll(true)} style={styles.btn}>
+-            <Text style={styles.btnText}>{`${entries.length - shown.length} more ›`}</Text>
++            <Text style={styles.btnText}>{tr(`${entries.length - shown.length} more ›`, `Nog ${entries.length - shown.length} ›`)}</Text>
+           </Pressable>
+         ) : null}
+       </View>
 @@ -216,7 +226,7 @@ function ButtonGroup({ page, entries, inCard }: { page: string; entries: Entry[]
              </View>
            ))}
@@ -894,7 +903,7 @@ index e9e60e7..e04416f 100644
      </View>
    );
 diff --git a/frontend/app/paywall.tsx b/frontend/app/paywall.tsx
-index 52a8472..f99cb7e 100644
+index 52a8472..8ba1316 100644
 --- a/frontend/app/paywall.tsx
 +++ b/frontend/app/paywall.tsx
 @@ -1,3 +1,4 @@
@@ -902,6 +911,17 @@ index 52a8472..f99cb7e 100644
  import Feather from "@react-native-vector-icons/feather";
  import Constants from "expo-constants";
  import { useLocalSearchParams, useRouter } from "expo-router";
+@@ -23,8 +24,8 @@ const FIXED_PRICES = Platform.OS === "web" || Constants.executionEnvironment ===
+ type Prices = { monthly?: string; yearly?: string; yearlyPerMonth?: string; monthlyTitle?: string; yearlyTitle?: string };
+ 
+ // Subscription names (Apple 3.1.2: title, length and price of each plan visible).
+-const YEARLY_NAME = "Homebreath yearly";
+-const MONTHLY_NAME = "Homebreath monthly";
++const YEARLY_NAME = tr("Homebreath yearly", "Homebreath – per jaar");
++const MONTHLY_NAME = tr("Homebreath monthly", "Homebreath – per maand");
+ 
+ export default function PaywallScreen() {
+   const params = useLocalSearchParams<{
 @@ -73,19 +74,19 @@ export default function PaywallScreen() {
      if (result === "cancelled") return;
      // Ask to Buy: nothing opens yet; it opens by itself once approved (listener in subscription.tsx).
@@ -1639,7 +1659,7 @@ index c217007..d71cc4d 100644
                  router.push({
                    pathname: "/paywall",
 diff --git a/frontend/app/room-group/[group].tsx b/frontend/app/room-group/[group].tsx
-index 97fdf95..cb5ca3c 100644
+index 97fdf95..c66a276 100644
 --- a/frontend/app/room-group/[group].tsx
 +++ b/frontend/app/room-group/[group].tsx
 @@ -13,6 +13,7 @@ import { PALETTE, type Tint } from "@/src/palette";
@@ -1692,7 +1712,7 @@ index 97fdf95..cb5ca3c 100644
 -      { key: "the_bathroom", title: "The bathroom", line: "Let the room take what you leave behind.", reader: "the_bathroom" },
 -      { key: "before_sleep", title: "Before sleep", line: "A quiet way to end the day.", reader: "before_sleep" },
 +      { key: "upon_waking", title: tr("Upon waking", "Bij het wakker worden"), line: tr("Meet the house before the day fills it.", "Het huis in de vroegte, voordat de dag het vult."), reader: "upon_waking" },
-+      { key: "after_work", title: tr("After work at home", "Na een thuiswerkdag"), line: tr("The place you worked can stop being work.", "De plek waar je werkte, mag weer bij je thuis horen."), reader: "after_work" },
++      { key: "after_work", title: tr("After work at home", "Na een thuiswerkdag"), line: tr("The place you worked can stop being work.", "Je werkplek wordt weer een gewone plek in huis."), reader: "after_work" },
 +      { key: "coming_home", title: tr("Coming home", "Thuiskomen"), line: tr("Cross the threshold slowly.", "Stap rustig over de drempel."), reader: "coming_home" },
 +      { key: "closing_the_kitchen", title: tr("Closing the kitchen", "Als de keuken dichtgaat"), line: tr("The last room still working.", "De laatste kamer die nog aan het werk is."), reader: "closing_the_kitchen" },
 +      { key: "the_bathroom", title: tr("The bathroom", "De badkamer"), line: tr("Let the room take what you leave behind.", "Laat het water meenemen wat je achterlaat."), reader: "the_bathroom" },
@@ -1714,7 +1734,7 @@ index 97fdf95..cb5ca3c 100644
 +      { key: "when_it_was_heavy", title: tr("When it was heavy", "Als het zwaar was"), line: tr("Step out, then come home to it.", "Ga even naar buiten. De kamer wacht wel op je."), reader: "when_it_was_heavy" },
 +      { key: "after_an_argument", title: tr("After an argument", "Na een ruzie"), line: tr("Let the room cool down.", "Laat de kamer eerst wat afkoelen."), reader: "after_an_argument" },
 +      { key: "a_beginning", title: tr("A room for who you are now", "Een kamer voor wie je nu bent"), line: tr("Your life has turned. The rooms have not.", "Je leven is veranderd. De kamers zijn hetzelfde gebleven."), reader: "a_beginning" },
-+      { key: "the_return", title: tr("The return", "Na een lange tijd weg"), line: tr("You're home. The house hasn't caught up yet.", "Je bent thuis. Het huis is nog niet zover."), reader: "the_return" },
++      { key: "the_return", title: tr("The return", "Na lange tijd weer thuis"), line: tr("You're home. The house hasn't caught up yet.", "Je bent thuis. Het huis is nog niet zover."), reader: "the_return" },
 +      { key: "someone_moves_out", title: tr("When someone moves out", "Als iemand uit huis gaat"), line: tr("One room is quieter now.", "Eén kamer is nu stiller."), reader: "someone_moves_out" },
 +      { key: "after_a_break_in", title: tr("After a break-in", "Na een inbraak"), line: tr("Make the house yours again.", "Maak het huis weer van jou."), reader: "after_a_break_in" },
      ],
@@ -2002,7 +2022,7 @@ index 4f52ad4..70adb75 100644
                        <Feather name="lock" size={13} color={c.ink} />
                      ) : null}
 diff --git a/frontend/app/your-home.tsx b/frontend/app/your-home.tsx
-index 521f8f3..5b4246e 100644
+index 521f8f3..3141e36 100644
 --- a/frontend/app/your-home.tsx
 +++ b/frontend/app/your-home.tsx
 @@ -7,6 +7,7 @@ import { RoundedPhoto } from "@/src/components/photo";
@@ -2018,7 +2038,7 @@ index 521f8f3..5b4246e 100644
  // Headings break the page into five parts (Emjee, 11 nov: "kopjes zijn beter").
  // The opening and closing lines stand alone in italic.
 -const OPENING = "Thank you for coming in. Nothing here is in a hurry.";
-+const OPENING = tr("Thank you for coming in. Nothing here is in a hurry.", "Fijn dat je er bent. Hier hoeft niets snel.");
++const OPENING = tr("Thank you for coming in. Nothing here is in a hurry.", "Fijn dat je er bent. Je hoeft hier geen haast te hebben.");
  
  type Part = { heading: string; paragraphs: string[]; named?: boolean };
  
@@ -2048,7 +2068,7 @@ index 521f8f3..5b4246e 100644
 +    named: true,
 +    paragraphs: [
 +      "Het ritme| volgt een gewone dag, van wakker worden tot naar bed gaan.",
-+      "De momenten| zijn er voor als er iets door het huis is gegaan.",
++      "De momenten| zijn er voor als er thuis iets is gebeurd.",
 +      "De ceremonie| is space clearing voor het hele huis, als je verhuist of op de dagen waarop het jaar draait.",
 +      "Kleine rituelen| zijn dingen om thuis te maken en van te genieten.",
 +      "De gids| is er om verder te lezen, in je eigen tempo.",
@@ -72017,7 +72037,7 @@ index d398c25..c1facea 100644
      );
    }
 diff --git a/frontend/src/care/CareForHome.tsx b/frontend/src/care/CareForHome.tsx
-index fcfae8b..6e85add 100644
+index fcfae8b..ab1ea18 100644
 --- a/frontend/src/care/CareForHome.tsx
 +++ b/frontend/src/care/CareForHome.tsx
 @@ -1,3 +1,4 @@
@@ -72656,6 +72676,15 @@ index fcfae8b..6e85add 100644
        </Pressable>
      </View>
    );
+@@ -1483,7 +1500,7 @@ function TaskRow(p: {
+         <Pressable
+           testID={`care-done-${id}`}
+           accessibilityRole="checkbox"
+-          accessibilityLabel={`Done: ${p.name}`}
++          accessibilityLabel={tr(`Done: ${p.name}`, p.name)}
+           accessibilityState={{ checked: dt, disabled: !(ok && !sz) && !(dt && p.onUndo) }}
+           // Done today: tap the circle again to undo it (tester 23 nov), not only via ⋯.
+           disabled={!(ok && !sz) && !(dt && p.onUndo)}
 @@ -1522,7 +1539,7 @@ function TaskRow(p: {
                    : next
                      ? `${fq}${next}`
@@ -73175,7 +73204,7 @@ index 1949708..154f8cb 100644
 +
 +export const CARD_FRONTS: Record<string, number> = isNL ? CARD_FRONTS_NL : CARD_FRONTS_EN;
 diff --git a/frontend/src/care/cards.ts b/frontend/src/care/cards.ts
-index a7a19ec..5937e1e 100644
+index a7a19ec..5dc910b 100644
 --- a/frontend/src/care/cards.ts
 +++ b/frontend/src/care/cards.ts
 @@ -1,3 +1,5 @@
@@ -73222,7 +73251,7 @@ index a7a19ec..5937e1e 100644
 +    "story": [
 +      "In de Republiek stonden huisvrouwen en dienstmeiden bekend om hun schone huizen. Tientallen buitenlandse reizigers schreven erover in brieven en dagboeken.",
 +      "Ze letten net zo goed op de buitenkant als op de binnenkant. De stoep, de ramen en de voorgevel werden geschrobd tot ze glommen.",
-+      "Sommige historici leiden de gewoonte terug op het werk in de zuivelbereiding, waar melk bedierf in elke emmer die niet brandschoon was."
++      "Sommige historici herleiden de gewoonte tot het werk in de zuivelbereiding, waar melk bedierf in elke emmer die niet brandschoon was."
 +    ],
 +    "source": "Van Bavel en Gelderblom, Past and Present, 2009"
 +  },
@@ -73882,7 +73911,7 @@ index 511da07..cba1a61 100644
          ) : null}
        </View>
 diff --git a/frontend/src/components/gong-player.tsx b/frontend/src/components/gong-player.tsx
-index 5bd5a78..03154bc 100644
+index 5bd5a78..498dcc5 100644
 --- a/frontend/src/components/gong-player.tsx
 +++ b/frontend/src/components/gong-player.tsx
 @@ -6,6 +6,7 @@ import { Pressable, Text, View } from "react-native";
@@ -73929,7 +73958,7 @@ index 5bd5a78..03154bc 100644
    const playing = useBowl ? bowlStatus.playing : gongStatus.playing;
 -  const label = newYear ? "Ring out the year" : useBowl ? "Begin with the bowl" : "Begin with the gong";
 +  const label = newYear
-+    ? tr("Ring out the year", "Luid het jaar uit")
++    ? tr("Ring out the year", "Luid het nieuwe jaar in")
 +    : useBowl
 +      ? tr("Begin with the bowl", "Begin met de klankschaal")
 +      : tr("Begin with the gong", "Begin met de gong");
@@ -73968,6 +73997,19 @@ index 5bd5a78..03154bc 100644
      </View>
    );
  }
+diff --git a/frontend/src/components/room-cards.tsx b/frontend/src/components/room-cards.tsx
+index 2c36eb6..83085c0 100644
+--- a/frontend/src/components/room-cards.tsx
++++ b/frontend/src/components/room-cards.tsx
+@@ -21,7 +21,7 @@ export const ROOM_CARDS = [
+   {
+     key: "moments",
+     title: tr("The Moments", "De momenten"),
+-    line: tr("When something has passed through the house.", "Voor als er iets door het huis is gegaan."),
++    line: tr("When something has passed through the house.", "Voor als er thuis iets is gebeurd."),
+     photo: require("../../assets/images/rooms-moments.jpg"),
+     tint: PALETTE.moments as Tint,
+   },
 diff --git a/frontend/src/components/self-check.tsx b/frontend/src/components/self-check.tsx
 index bed001a..ebc5c29 100644
 --- a/frontend/src/components/self-check.tsx
@@ -74107,7 +74149,7 @@ index afc40ef..3f29bb4 100644
            ) : null}
 diff --git a/frontend/src/content.nl.json b/frontend/src/content.nl.json
 new file mode 100644
-index 0000000..a844156
+index 0000000..309ee2a
 --- /dev/null
 +++ b/frontend/src/content.nl.json
 @@ -0,0 +1,941 @@
@@ -74138,7 +74180,7 @@ index 0000000..a844156
 +        "Kleine dingen om te proberen",
 +        "Wat je ziet vanaf je kussen. Elke ochtend valt je blik op dezelfde plek, nog voordat je iets hebt besloten. Kijk eens wat daar staat. Misschien staat er een stapel dozen, of juist iets waar je graag naar kijkt. Zou je liever iets anders zien als je wakker wordt? Zet het daar dan neer.",
 +        "Het raam. Schuif de gordijnen langzaam open en zet het raam op een kier als dat kan. Blijf even staan en merk op wat er binnenkomt. Dat kan het licht op de vloer zijn, de frisse lucht of een geur van buiten.",
-+        "Een begroeting. Voordat je de slaapkamer uit gaat, kun je iets tegen het huis zeggen. Met je eigen woorden, of gewoon: 'Goedemorgen, huis.'",
++        "Een begroeting. Voordat je de slaapkamer uitgaat, kun je iets tegen het huis zeggen. Met je eigen woorden, of gewoon: 'Goedemorgen, huis.'",
 +        "Op een ochtend zonder haast",
 +        "Het eerste geluid. Sommige ochtenden heb je wat meer tijd. Zet de waterkoker aan of maak koffie en luister hoe de keuken tot leven komt. Neem je kopje mee naar een plek waar het ochtendlicht valt. Ga zitten, met het warme kopje in je handen, en kijk hoe het huis eruitziet als je alle tijd hebt.",
 +        "Muziek. Misschien zet je een lievelingsliedje op om de dag te beginnen. Of je laat de muziek uit en luistert naar de geluiden van het huis."
@@ -74194,7 +74236,7 @@ index 0000000..a844156
 +      "slug": "after_work",
 +      "title": "Na een thuiswerkdag",
 +      "placeholder": "",
-+      "one_line": "De plek waar je werkte, mag weer bij je thuis horen.",
++      "one_line": "Je werkplek wordt weer een gewone plek in huis.",
 +      "free": false,
 +      "kind": "reader",
 +      "body": [
@@ -74205,7 +74247,7 @@ index 0000000..a844156
 +        "Een briefje op je laptop. Je werkdag zit erop, maar in je hoofd staat alles nog open. Pak een stukje papier en schrijf op wat je nog bezighoudt. Leg het briefje op je laptop en klap hem dicht. Morgen ligt alles er nog.",
 +        "De tas. Stop je werkspullen in een tas, alsof je naar huis gaat na een dag op kantoor. Ook als de tas gewoon naast de tafel blijft staan, sluit je zo de werkdag af.",
 +        "De deur van je werkkamer. Als je een aparte werkkamer hebt en de deur staat open, zie je je bureau ook vanaf de bank. Met de deur dicht blijft het werk even aan de andere kant. Doe het licht uit en sluit de deur achter je. Je werk blijft daar liggen en je hoeft er niet telkens aan te denken als je langsloopt.",
-+        "Een stukje naar buiten. Als je thuiswerkt, kan het gebeuren dat je de hele dag niet buiten komt. Trek je schoenen aan en loop tot het einde van de straat. Kom daarna weer binnen, alsof je thuiskomt. Kun je niet naar buiten, zet dan de voordeur open en blijf een paar ademhalingen op de drempel staan.",
++        "Een stukje naar buiten. Als je thuiswerkt, kan het gebeuren dat je de hele dag niet buitenkomt. Trek je schoenen aan en loop tot het einde van de straat. Kom daarna weer binnen, alsof je thuiskomt. Kun je niet naar buiten, zet dan de voordeur open en blijf een paar ademhalingen op de drempel staan.",
 +        "Andere kleren. Trek je werkkleren uit en doe iets zachts aan. Je voelt het verschil op je huid."
 +      ],
 +      "end_line": "De laptop is dicht en het licht hoort weer bij de avond.",
@@ -74226,18 +74268,18 @@ index 0000000..a844156
 +    },
 +    "the_return": {
 +      "slug": "the_return",
-+      "title": "Na een lange tijd weg",
++      "title": "Na lange tijd weer thuis",
 +      "placeholder": "",
 +      "one_line": "Je bent thuis. Het huis is nog niet zover.",
 +      "free": false,
 +      "kind": "reader",
 +      "body": [
-+        "Na een lange tijd weg voelt je huis nog niet helemaal als van jou. De lucht is muf en het is er zo stil als in een huis dat een tijd leeg heeft gestaan. Zelf ben je met je gedachten misschien ook nog onderweg.",
++        "Na lange tijd weer thuis voelt je huis nog niet helemaal als van jou. De lucht is muf en het is er zo stil als in een huis dat een tijd leeg heeft gestaan. Zelf ben je met je gedachten misschien ook nog onderweg.",
 +        "Je koffers mogen voorlopig in de gang blijven staan. Schuif ze een beetje opzij, zodat je erlangs kunt. De was en het uitpakken kunnen wachten. Eerst maar eens aankomen.",
 +        "Loop eerst een rondje door de kamers en zet de ramen wijd open, liefst twee tegenover elkaar als dat kan. Laat de buitenlucht door het huis gaan en de muffe lucht verdrijven. Binnen een paar minuten merk je misschien al verschil en begint het huis weer te ademen.",
 +        "Dan komen de kleine, vertrouwde dingen terug. Je hand vindt de lichtknop zonder dat je kijkt en de vloer kraakt op precies dezelfde plek als altijd. Je eigen mok staat in de kast. Na al die tijdelijke kamers en andermans bedden is alles hier weer van jou. Het is fijn om terug te zijn.",
 +        "Kleine dingen om te proberen",
-+        "De kranen. Na een lange tijd weg heeft het water stilgestaan in de leidingen. Laat de kranen een minuutje lopen en spoel ook de douche een paar minuten door. Houd de douchekop daarbij onder water in een emmer, zodat het niet spettert. Spoel daarna de toiletten door. Als je goed luistert, hoor je het huis in de muren weer tot leven komen.",
++        "De kranen. Na lange tijd weer thuis heeft het water stilgestaan in de leidingen. Laat de kranen een minuutje lopen en spoel ook de douche een paar minuten door. Houd de douchekop daarbij onder water in een emmer, zodat het niet spettert. Spoel daarna de toiletten door. Als je goed luistert, hoor je het huis in de muren weer tot leven komen.",
 +        "Je eigen geur. Zet de waterkoker aan, maak een verse kop koffie of steek de kaars aan die je thuis altijd brandt. Terwijl de warmte zich verspreidt, begint het huis weer naar jou te ruiken. Neem je kopje mee naar dat ene plekje dat helemaal van jou is en blijf er een tijdje zitten. Misschien merk je dan pas wat je hebt gemist zonder dat je het wist.",
 +        "De koelkast. Als je hem voor vertrek hebt leeggemaakt, staat hij nu bijna leeg te zoemen. Leg er een paar dingen in die je lekker vindt. Met vers brood en een schaal fruit op tafel ziet de keuken er weer uit alsof er geleefd wordt.",
 +        "Iets van de reis. Een schelp, een steen, een ansichtkaart of iets kleins dat je hebt gekocht, mag een plekje krijgen op een plank of tafel. Zo komt de reis mee naar binnen, in plaats van in de koffer achter te blijven.",
@@ -74346,7 +74388,7 @@ index 0000000..a844156
 +        "De telefoon. Ook midden in de nacht kunnen er nog berichten en meldingen binnenkomen. Leg je telefoon in een andere kamer op de oplader. Zo geef je jezelf de ruimte om even helemaal niet bereikbaar te zijn.",
 +        "Naast je bed. Wat naast je bed staat, is vaak het laatste waar je naar kijkt voordat je gaat slapen. Een stapel werk of de kleren voor morgen op een stoel kunnen je gedachten ongemerkt weer bij de volgende dag brengen. Haal weg wat daar niet hoeft te staan. Laat liever één ding staan waar je graag naar kijkt, zoals een kristal, een boek of een schaaltje voor je ringen.",
 +        "De deuren 's nachts. Door een open slaapkamerdeur komt de rest van het huis mee naar binnen. Ook een openstaande kastdeur kan onrust geven, zeker als je die vanuit je bed kunt zien. Sommige mensen vinden het prettiger om met alle deuren dicht te slapen. Zo oogt de kamer rustiger en is alles klaar voor de nacht. Kijk wat voor jou prettig voelt.",
-+        "De spiegel. Ze zeggen wel dat een spiegel tegenover het bed de kamer wakker houdt. In het donker kan hij bewegingen en licht weerkaatsen. Dat kan onrustig aanvoelen, zeker als je net wakker wordt. Je kunt er 's nachts een doek overheen leggen of de spiegel een stukje van het bed af draaien.",
++        "De spiegel. Ze zeggen wel dat een spiegel tegenover het bed de kamer wakker houdt. In het donker kan hij bewegingen en licht weerkaatsen. Dat kan onrustig aanvoelen, zeker als je net wakker wordt. Je kunt er 's nachts een doek overheen leggen of de spiegel een stukje van het bed afdraaien.",
 +        "De geur. Kies een geur die je alleen voor het slapengaan gebruikt. Zo kan die na verloop van tijd een vertrouwd teken worden dat de dag voorbij is. Spray bijvoorbeeld elke avond op hetzelfde moment een beetje lavendel of een andere geur die je lekker vindt."
 +      ],
 +      "end_line": "Het huis wordt stil om je heen, kamer voor kamer.",
@@ -74518,7 +74560,7 @@ index 0000000..a844156
 +        "Kleine dingen om te proberen",
 +        "De doos. Over sommige spullen hoef je nu nog niets te beslissen. Doe ze in een doos en schrijf er een datum op, over drie of zes maanden. Zet de doos tot die tijd op zolder, in de schuur of achter in een kast. Als je hem weer opent, weet je meestal wel wat je hebt gemist en wat weg mag.",
 +        "De indeling. Als meubels jarenlang op dezelfde plek staan, zie je ze nauwelijks meer. Verplaats eens één groter meubelstuk, een stoel of misschien het bed. In het begin zal het vreemd aanvoelen. Geef het een paar dagen voordat je beslist of het zo blijft staan.",
-+        "De matras. Na een relatiebreuk of een lange ziekte heb je nacht na nacht met alles wat er speelde in dit bed gelegen. Zet op een ochtend het raam wijd open, haal het bed af en strooi wat zuiveringszout over de matras om oude geurtjes op te nemen. Laat het een paar uur liggen en zuig het daarna op. Met schoon beddengoed voelt het bed weer meer van jou. Soms is een nieuwe matras een fijnere keuze.",
++        "Het matras. Na een relatiebreuk of een lange ziekte heb je nacht na nacht met alles wat er speelde in dit bed gelegen. Zet op een ochtend het raam wijd open, haal het bed af en strooi wat zuiveringszout over het matras om oude geurtjes op te nemen. Laat het een paar uur liggen en zuig het daarna op. Met schoon beddengoed voelt het bed weer meer van jou. Soms is een nieuw matras een fijnere keuze.",
 +        "Een andere uitstraling. Kleine veranderingen zijn vaak een goed begin. Nieuwe kussenhoezen, een ander vloerkleed of een andere lamp kunnen een kamer in één middag een heel ander gezicht geven. Is dat niet genoeg, geef dan een muur een andere kleur. Een oude kast kan er met nieuwe grepen heel anders uitzien. Hetzelfde geldt voor een fauteuil met nieuwe bekleding.",
 +        "Oud naast nieuw. Soms blijft een kamer je weinig zeggen, ook nadat je spullen hebt verplaatst en opgeruimd. Zet eens iets ouds waar je van houdt uit een andere kamer naast iets nieuws. Bekijk ieder voorwerp en vraag je af of het past bij de kamer waarin je graag thuiskomt. Je kunt een kamer beter mooi leeg laten dan vullen met spullen waar je niets bij voelt."
 +      ],
@@ -74533,7 +74575,7 @@ index 0000000..a844156
 +      "bold": [
 +        "De doos",
 +        "De indeling",
-+        "De matras",
++        "Het matras",
 +        "Een andere uitstraling",
 +        "Oud naast nieuw"
 +      ]
@@ -74610,7 +74652,7 @@ index 0000000..a844156
 +        "Tijdens de lente-equinox zijn dag en nacht bijna even lang. Vanaf nu wint het licht elke dag een beetje terrein. Buiten komt de natuur weer tot leven, ook op plekken waar het nog koud en kaal is. Met dit bezoek haal je iets van dat nieuwe leven in huis.",
 +        "Wil je ook een grote schoonmaak houden, doe die dan de dag ervoor. Dan blijft vandaag licht.",
 +        "Zet de ramen en deuren wijd open. Blijf even in de deuropening staan en voel de lucht langs je gezicht gaan. Merk op hoe anders die ruikt dan de winterlucht die al die tijd in huis hing.",
-+        "De lente heeft ook haar eigen geluid. Vogels beginnen eerder te zingen en buiten komt de lucht weer in beweging. Heb je een windgong, hang die dan bij een open raam en laat de lentewind ermee spelen. Is het buiten nog stil, dan kun je met natuurgeluiden iets van de lente naar binnen halen.",
++        "De lente heeft ook haar eigen geluid. Vogels beginnen eerder te zingen en buiten komt de lucht weer in beweging. Heb je een windgong, hang die dan bij een open raam en laat de lentewind ermee spelen. Is het buiten nog stil, dan kun je met natuurgeluiden iets van de lente naar binnenhalen.",
 +        "Geel, frisgroen en zachtroze horen bij de weken die komen. Na de grijze wintermaanden laten die kleuren een kamer weer wakker lijken.",
 +        "Haal daarna de lente verder naar binnen. Maak op een plek waar je vaak langskomt een klein lentealtaar, met dingen die voor jou bij dit seizoen horen. Dat kunnen tulpen of narcissen zijn, een tak waaraan de eerste blaadjes verschijnen, of iets anders dat je zelf mooi vindt.",
 +        "Je kunt ook een wens voor de lente kiezen. Schrijf op een briefje wat je dit seizoen graag zou willen laten groeien. Stop daarna een zaadje in een potje aarde en geef het voor het eerst water. Zet het potje op je altaar, met het briefje ernaast.",
@@ -74675,7 +74717,7 @@ index 0000000..a844156
 +        "Doe zodra het donker wordt de felle plafondlampen uit. Laat het binnen net zo donker worden als buiten en merk op hoe stil het in de hoeken van de kamer kan zijn.",
 +        "De winter heeft ook zijn eigen geluid. Wil je wat gezelschap in de stilte, zet dan rustige wintermuziek op of luister naar het zachte knisperen van een haardvuur.",
 +        "Haal daarna iets van de winter naar binnen. Maak een klein winteraltaar op een rustige plek en leg er dingen neer die voor jou bij de gezelligheid van de winter horen. Dat kan een takje hulst of klimop zijn, een paar kale takken van buiten of een stuk hout.",
-+        "Ga dan, als je wilt, even rustig zitten. Blijf een paar minuten in het donker en laat het afgelopen jaar aan je voorbijgaan. Denk aan wat het je heeft gebracht en wat het van je heeft gevraagd. Strijk daarna een lucifer aan en steek één witte kaars aan op je altaar. Kijk hoe de vlam de schaduwen terugdringt en kies één hoop die je mee wilt nemen door de donkere maanden.",
++        "Ga dan, als je wilt, even rustig zitten. Blijf een paar minuten in het donker en laat het afgelopen jaar aan je voorbijgaan. Denk aan wat het je heeft gebracht en wat het van je heeft gevraagd. Strijk daarna een lucifer aan en steek één witte kaars aan op je altaar. Kijk hoe de vlam de schaduwen terugdringt en denk aan iets waarop je hoopt voor de donkere maanden.",
 +        "Iedere keer dat je de kaars de komende weken aansteekt, kun je eraan denken dat het licht alweer op de terugweg is. Doof hem voordat je naar bed gaat."
 +      ],
 +      "end_line": "De langste nacht is gekomen, en vanaf nu worden de dagen weer langer.",
@@ -74817,7 +74859,7 @@ index 0000000..a844156
 +        "Haal van de tafels en de vloer wat er vandaag niet hoeft te liggen, zodat je overal bij kunt. Neem af wat je ziet en dweil rondom de meubels. Doe ook de hoeken, waar het stof zich verzamelt en waar je straks gaat klappen.",
 +        "Laat de rest staan waar het altijd staat, want je wilt de kamer zien zoals je er echt in leeft. Je maakt alleen ruimte om te bewegen.",
 +        "Frisse lucht",
-+        "Laat tijdens het schoonmaken de ramen openstaan. Loop als je klaar bent nog een keer door het huis, zodat de frisse lucht overal kan komen. Geef het een kwartier. Een huis luchten voor een nieuw begin is een oud gebruik. Terwijl je door de kamers loopt, merk je hoe de bedompte lucht plaatsmaakt voor frisse.",
++        "Laat tijdens het schoonmaken de ramen openstaan. Loop als je klaar bent nog een keer door het huis, zodat de frisse lucht overal kan komen. Geef het een kwartier. Een huis luchten voor een nieuw begin is een oud gebruik. Terwijl je door de kamers loopt, merk je hoe de bedompte lucht plaatsmaakt voor frisse lucht.",
 +        "Je spullen",
 +        "Leg alles wat je nodig hebt bij elkaar op één tafel, zoals een schaaltje zout en een verstuiver. Heb je een bel of een klankschaal, leg die er dan ook bij. Als je eenmaal bezig bent, wil je niet steeds naar spullen hoeven zoeken. En heb je niets om geluid mee te maken, dan kun je gewoon je handen gebruiken.",
 +        "Jijzelf",
@@ -75085,7 +75127,7 @@ index c2deb39..ef20fc6 100644
  // All are cropped in the app. Only files downloaded from these pages themselves.
  export const FLOWER_SOURCES: Record<string, { maker: string; licence: string; file: string }> = {
 diff --git a/frontend/src/little-rituals.ts b/frontend/src/little-rituals.ts
-index 0640a4b..791f7c8 100644
+index 0640a4b..4e0f9d3 100644
 --- a/frontend/src/little-rituals.ts
 +++ b/frontend/src/little-rituals.ts
 @@ -5,6 +5,7 @@
@@ -75141,15 +75183,7 @@ index 0640a4b..791f7c8 100644
    // ---- Rituals ----
    {
      id: "bundle-of-herbs",
-@@ -402,16 +405,19 @@ export const LITTLE_RITUALS: LittleRitual[] = [
-   },
-   {
-     id: "jar-to-give-away",
-+    // Hidden for now in both languages until the safety checks are done (Emjee 4 dec).
-+    // The text stays in the code; remove this line to show it again.
-+    hidden: true,
-     title: "A Jar to Give Away",
-     subtitle: "Something you cooked and sealed yourself, made to give to someone.",
+@@ -407,11 +410,11 @@ export const LITTLE_RITUALS: LittleRitual[] = [
      story: [
        "Around 1810, the French confectioner Nicolas Appert found a way to keep food for months. He sealed it in glass and heated it in boiling water. Long before shops sold everything in jars, people filled their own shelves each summer. A homemade jar still makes a good present. It shows someone you spent an afternoon thinking of them.",
      ],
@@ -75163,7 +75197,7 @@ index 0640a4b..791f7c8 100644
        "The ritual is in the wrapping. Write each label by hand with the name and the date, and tie a piece of string or paper around the lid. Give the jars away within two weeks, while the making is still fresh.",
      ],
      extra: ["Tie the recipe to the jar on a small card, so they can make it themselves next year."],
-@@ -429,7 +435,7 @@ export const LITTLE_RITUALS: LittleRitual[] = [
+@@ -429,7 +432,7 @@ export const LITTLE_RITUALS: LittleRitual[] = [
      need: "A chair, stool or small table you already have, coarse and fine sandpaper, wood filler, a brush, and paint, varnish or oil.",
      steps: [
        "Choose one small piece that you use but have stopped liking, like a stool or a side table. Take a photo of it before you start.",
@@ -75172,13 +75206,9 @@ index 0640a4b..791f7c8 100644
        "Clean it first, then sand it with the coarse paper. Fill any dents, sand again with the fine paper and wipe away all the dust.",
        "Paint or oil it once, let it dry and sand it lightly. Then add a second coat. When it's dry, put it somewhere you'll see it every day, not in the attic.",
      ],
-@@ -521,19 +527,21 @@ export const LITTLE_RITUALS: LittleRitual[] = [
-   // Made by Hand, 22 nov (Emjee): A Candle of Your Own replaces A Flower Between the Pages (free), plus A Time Capsule at Home.
+@@ -522,18 +525,17 @@ export const LITTLE_RITUALS: LittleRitual[] = [
    {
      id: "candle-of-your-own",
-+    // Hidden for now in both languages until the safety checks are done (Emjee 4 dec).
-+    // The text stays in the code; remove this line to show it again.
-+    hidden: true,
      title: "A Candle of Your Own",
 -    subtitle: "Old candle ends melted down and poured into a jar, with flowers on the glass.",
 +    subtitle: "Old candle ends melted down and poured into a glass made for candles.",
@@ -75201,13 +75231,8 @@ index 0640a4b..791f7c8 100644
      free: true,
      occasions: ["hand"],
      photo: require("../assets/images/little-candle.jpg"),
-@@ -608,14 +616,17 @@ export const LITTLE_RITUALS: LittleRitual[] = [
-   },
-   {
+@@ -610,12 +612,12 @@ export const LITTLE_RITUALS: LittleRitual[] = [
      id: "elderflower-cordial",
-+    // Hidden for now in both languages until the safety checks are done (Emjee 4 dec).
-+    // The text stays in the code; remove this line to show it again.
-+    hidden: true,
      title: "Homemade Elderflower Cordial",
      subtitle: "A few weeks of blossom, kept in a bottle.",
 -    story: ["Elder blooms for just a few weeks, in late spring and early summer. For generations, people picked the flat white flower heads and turned them into a syrup to drink for the rest of the summer. It's one of the few things you can only make in those weeks."],
@@ -75224,7 +75249,7 @@ index 0640a4b..791f7c8 100644
      ],
      extra: ["Write the date on the bottle. Next year you'll know when the elder bloomed."],
      free: false,
-@@ -765,6 +776,441 @@ export const LITTLE_RITUALS: LittleRitual[] = [
+@@ -765,6 +767,441 @@ export const LITTLE_RITUALS: LittleRitual[] = [
      photo: require("../assets/images/little-warm-milk.jpg"),
    },
  ];
@@ -75349,7 +75374,7 @@ index 0640a4b..791f7c8 100644
 +  },
 +  "hour-that-belongs-to-you": {
 +    title: "Een uur dat van jou is",
-+    subtitle: "Eén uur deze week, vrijgehouden zoals een afspraak.",
++    subtitle: "Een uur dat je deze week voor jezelf vrijhoudt.",
 +    story: ["Ergens in huis ligt meestal iets te wachten. Een boek op het nachtkastje met de boekenlegger in hoofdstuk twee, een puzzel die nog in de doos zit, een hobby die je een paar verhuizingen geleden hebt weggezet. Het wacht omdat er altijd iets anders voorgaat. Een uur kan dat veranderen, als je het maar een vaste tijd geeft."],
 +    need: "Eén uur, en dat waar je al zo lang weer aan wilde beginnen.",
 +    steps: [
@@ -75454,7 +75479,7 @@ index 0640a4b..791f7c8 100644
 +    title: "Iets wat je handen kunnen leren",
 +    subtitle: "Eén kleine vaardigheid, geoefend tot je het kunt zonder na te denken.",
 +    story: ["In 1944 bracht de Amerikaanse kunstenaar en zeiler Clifford Ashley een boek uit met bijna vierduizend knopen. Veel ervan kwamen van zeilers, tuigers en vissers die ze elke dag legden. Handen onthouden dingen op hun eigen manier. Heb je eenmaal een goede knoop geleerd, of hoe je een spel kaarten schudt, dan kun je het jaren later meestal nog steeds."],
-+    need: "Een spel kaarten, een stuk touw of wat de truc verder nodig heeft, en iemand of iets om van te leren.",
++    need: "Een spel kaarten, een stuk touw of wat je verder nodig hebt, en iemand of iets om van te leren.",
 +    steps: [
 +      "Kies één klein ding tegelijk. Je kunt leren kaarten schudden zoals in de film, of een stropdas strikken. Een makkelijke truc met een muntje, een paar danspasjes of een jojo werken ook goed.",
 +      "Zoek iemand die het je kan voordoen, of een kort filmpje online. Kijk het twee keer en doe dan alleen de eerste beweging na.",
@@ -75505,7 +75530,7 @@ index 0640a4b..791f7c8 100644
 +  },
 +  "time-capsule-at-home": {
 +    title: "Een tijdcapsule in huis",
-+    subtitle: "Een doosje met vandaag erin, weggezet om over jaren te openen.",
++    subtitle: "Een doosje met herinneringen aan vandaag, om over een paar jaar te openen.",
 +    story: ["In 1938 werd in New York voor de wereldtentoonstelling een tijdcapsule begraven, die pas in het jaar 6939 open mag. Er zaten zaden in, een hoed en een brief van Albert Einstein. Een doos in huis vraagt veel minder geduld. Een paar dingen van vandaag, een paar jaar weggezet, kunnen een tijd terugbrengen die je anders zou vergeten."],
 +    need: "Een klein doosje, een foto, één ding dat je nu elke dag gebruikt, een kaartje en een pen.",
 +    steps: [
@@ -75635,7 +75660,7 @@ index 0640a4b..791f7c8 100644
 +    extra: ["Maak het een andere keer eens anders.", "*Gekruid:* een snufje kaneel en nootmuskaat, met een heel klein snufje cayennepeper. Chili en chocolade vormen een heel oude combinatie.", "*Met sinaasappel:* rasp een beetje sinaasappelschil in het pannetje als je de chocolade toevoegt.", "*Voor een feestje:* slagroom, een paar marshmallows en wat geroosterde nootjes erop."],
 +  },
 +  "spiced-cranberry": {
-+    title: "Gekruide cranberry",
++    title: "Warm cranberrysap met kruiden",
 +    subtitle: "Rood sap, steranijs en sinaasappel voor de donkerste weken.",
 +    story: ["Cranberry's worden rijp zodra het kouder wordt, en hun dieprode kleur past bij december. Opgewarmd met steranijs en sinaasappel ruikt het sap naar de weken voor de feestdagen."],
 +    need: "Cranberrysap, een kaneelstokje, twee steranijsjes en een sinaasappel.",
@@ -75667,7 +75692,7 @@ index 0640a4b..791f7c8 100644
  export const littleRitual = (id: string) => LITTLE_RITUALS.find((r) => r.id === id);
  export const LITTLE_SLUG = (id: string) => `little-${id}`;
 diff --git a/frontend/src/monthly.ts b/frontend/src/monthly.ts
-index 9360e1e..e5bb130 100644
+index 9360e1e..983759e 100644
 --- a/frontend/src/monthly.ts
 +++ b/frontend/src/monthly.ts
 @@ -1,3 +1,5 @@
@@ -75821,7 +75846,7 @@ index 9360e1e..e5bb130 100644
 +  },
 +  {
 +    name: "December",
-+    place: "Het raam waar je het vaakst door kijkt",
++    place: "Het raam waar je het vaakst doorheen kijkt",
 +    homeLine: "Laat je blik rusten op het verste wat je vanuit je vertrouwde raam kunt zien.",
 +    card: [
 +      "Er is altijd wel een raam waar je bijna ongemerkt door naar buiten kijkt. Vaak is het dat boven de gootsteen of naast de bank. In de donkere maanden zie je misschien weinig meer dan een straatlantaarn en het licht in de huizen aan de overkant.",
@@ -75987,7 +76012,7 @@ index 54fe596..91ca163 100644
  // - RevenueCat offering "default" with packages $rc_monthly and $rc_annual.
  //
 diff --git a/frontend/src/reference.ts b/frontend/src/reference.ts
-index ded1a9c..aa778ef 100644
+index ded1a9c..27aa82f 100644
 --- a/frontend/src/reference.ts
 +++ b/frontend/src/reference.ts
 @@ -1,3 +1,5 @@
@@ -76025,7 +76050,7 @@ index ded1a9c..aa778ef 100644
 +    line: "Een klankschaal en een gong, belletjes en een trommel.",
 +    body: [
 +      "Dit zijn echte instrumenten, bespeeld in een kamer en opgenomen zoals ze daar klonken. Luister naar elk ervan en merk op wat vandaag bij je huis past. Je hebt ze geen van alle nodig, want je handen kunnen het werk ook doen.",
-+      "Heb je zelf geen instrument, dan kun je deze opnames afspelen tijdens Het volledige ritueel, op de plek waar het om een bel of een klankschaal vraagt.",
++      "Heb je zelf geen instrument, dan kun je deze opnames afspelen tijdens Het volledige ritueel, bij de stap waarin je een bel of klankschaal gebruikt.",
 +    ],
 +    sounds: [
 +      { name: "Je handen", text: "Klap één keer in een hoek en luister. Een dof en een helder geluid zijn makkelijk uit elkaar te houden." },
@@ -76136,7 +76161,7 @@ index ded1a9c..aa778ef 100644
    return REFERENCE_SECTIONS.find((s) => s.key === key);
  }
 diff --git a/frontend/src/reflections.ts b/frontend/src/reflections.ts
-index 16ff626..c47bfe4 100644
+index 16ff626..9a9a044 100644
 --- a/frontend/src/reflections.ts
 +++ b/frontend/src/reflections.ts
 @@ -1,3 +1,5 @@
@@ -76209,7 +76234,7 @@ index 16ff626..c47bfe4 100644
 +  "hallway": {
 +    line: "Tussen de buitenwereld en thuis.",
 +    body: "De hal hoort eigenlijk bij geen enkele kamer, en meestal loop je er met een tas over je schouder doorheen. Toch houdt hier de straat op en begint je eigen leven.\n\nStap op een avond eens naar buiten en kijk naar je voordeur alsof je hier voor het eerst komt. Let op het licht, de naam bij de deur en de bel. Het zijn kleine dingen die je misschien nauwelijks nog ziet, terwijl gasten ze tegenkomen voordat ze jou zien.\n\nKom dan binnen. Daar liggen de mat en de post, en misschien een paar schoenen die iemand heeft uitgetrokken en laten staan. Tassen en jassen verzamelen zich hier, omdat er altijd iemand aankomt of vertrekt. Sommige dingen horen bij elke dag, andere zijn gewoon langer blijven liggen dan je van plan was.",
-+    ending: "In een hal speelt zich op een klein oppervlak veel van het dagelijks leven af. Hij hoeft er niet perfect uit te zien om als thuis te voelen.",
++    ending: "In een hal speelt zich op een klein oppervlak veel van het dagelijks leven af. Hij hoeft er niet perfect uit te zien om vertrouwd aan te voelen.",
 +  },
 +  "kitchen": {
 +    line: "De gewoontes die je met je meedraagt.",
@@ -76271,7 +76296,7 @@ index 16ff626..c47bfe4 100644
 +  "hallway": ["Welk van de dingen bij je voordeur staat er al het langst?", "Waardoor voelt thuiskomen vertrouwd?", "Is er iets wat je zou willen veranderen, of iets wat je zou missen als het er niet meer was?"],
 +  "kitchen": ["Is er iets wat je nog steeds doet zoals iemand anders het ooit deed?", "Welk gerecht maak je in deze keuken het vaakst?", "Waar sta je meestal als je in de keuken bent?", "Wat ligt er in de la waar alle losse dingen terechtkomen?"],
 +  "living-room": ["Is er iets wat je altijd op dezelfde plek terugzet?", "Waar komen de dingen terecht die je mee naar binnen neemt?", "Welke zitplek is de jouwe, en hoe is dat zo gekomen?", "Wat hoor je in deze kamer op een gewone avond?"],
-+  "bedroom": ["Is er een hoek, een la of een klein plekje hier dat echt van jou voelt?", "Wat is het laatste wat je ziet voordat je het licht uitdoet?", "Wat ligt er onder je bed?"],
++  "bedroom": ["Is er een hoek, een la of een plekje hier dat echt als jouw eigen plek voelt?", "Wat is het laatste wat je ziet voordat je het licht uitdoet?", "Wat ligt er onder je bed?"],
 +  "bathroom": ["Wat zie je verder in de spiegel, behalve jezelf?", "Welke flesjes op de plank zou je missen als ze er niet meer stonden?", "Welk geluid of welke geur hoort voor jou bij deze kamer?"],
 +  "attic": ["Is er een doos die je al jaren niet hebt geopend, maar waarvan je nog weet hoe je hem inpakte?", "Is er boven nog een stukje lege vloer?", "Welke dozen komen elk jaar naar beneden, en welke nooit?"],
 +  "childrens-room": ["Is er iets in deze kamer dat bleef terwijl alles eromheen veranderde?", "Is er ergens in deze kamer een spoor dat laat zien hoeveel er is veranderd?", "Hoe ziet deze kamer eruit aan het eind van een gewone dag?"],
@@ -76465,7 +76490,7 @@ index 8f82c59..f13bd95 100644
 +export const TAP_HINT: Record<string, string> = isNL ? TAP_HINT_NL : TAP_HINT_EN;
 +export const ROOMS_EXTRAS: Record<string, ExtraBlock[]> = isNL ? ROOMS_EXTRAS_NL : ROOMS_EXTRAS_EN;
 diff --git a/frontend/src/rooms.ts b/frontend/src/rooms.ts
-index e0eb66c..61246bb 100644
+index e0eb66c..59ed66e 100644
 --- a/frontend/src/rooms.ts
 +++ b/frontend/src/rooms.ts
 @@ -1,3 +1,5 @@
@@ -76508,7 +76533,7 @@ index e0eb66c..61246bb 100644
 +    title: "Oliën en geuren",
 +    teaser: "Een paar druppels voor de kamer.",
 +    body: [
-+      "Een geur is vaak het eerste wat je opvalt als je een kamer binnenkomt. En soms is het precies die geur waaraan je de kamer later herinnert. Bij de meeste geuren zie je meteen iets voor je. Citrus doet denken aan fruit en zonlicht en geeft een kamer iets levendigs. Lavendel en kamille ruiken naar zomerse velden en thee in de avond, en laten een kamer tot rust komen. Hout en hars hebben een warme, diepe geur, zoals een haardvuur of een bos.",
++      "Een geur is vaak het eerste wat je opvalt als je een kamer binnenkomt. En soms is het precies die geur die je later aan de kamer herinnert. Bij de meeste geuren zie je meteen iets voor je. Citrus doet denken aan fruit en zonlicht en geeft een kamer iets levendigs. Lavendel en kamille ruiken naar zomerse velden en thee in de avond, en laten een kamer tot rust komen. Hout en hars hebben een warme, diepe geur, zoals een haardvuur of een bos.",
 +      "Een kamerspray werkt snel, maar de geur vervliegt al gauw. Met een geurbrander of diffuser verspreidt de geur zich geleidelijker en blijft hij hangen zolang die aanstaat. Voor een diffuser zijn drie tot vijf druppels per 100 ml water voldoende. Ruik een geur het liefst eerst in de kamer zelf voordat je kiest.",
 +      "Kijk eerst naar de kamer en wat die kan gebruiken.",
 +      "**De slaapkamer, voor een zachtere sfeer: lavendel en kamille.** Beide worden van oudsher aan het einde van de dag gebruikt. De zachte appelgeur van kamille haalt het scherpe randje van lavendel af. Doe van elk twee druppels in de diffuser, een halfuur voor het slapengaan. Als je later binnenkomt, ruikt de kamer al zachter.",
@@ -76672,7 +76697,7 @@ index e0eb66c..61246bb 100644
 +    title: "Dingen waar je van houdt",
 +    teaser: "Een kleine herinnering om vast te houden.",
 +    body: [
-+      "In ieder huis zijn dingen die meer voor je betekenen dan je ze zou aanzien. Sommige horen al bij het dagelijks leven. Andere liggen zorgvuldig opgeborgen in een la of een doos, soms al jaren uit het zicht.",
++      "In ieder huis zijn dingen die meer voor je betekenen dan je op het eerste gezicht zou denken. Sommige horen al bij het dagelijks leven. Andere liggen zorgvuldig opgeborgen in een la of een doos, soms al jaren uit het zicht.",
 +      "Kijk voordat je iets nieuws in huis haalt eerst eens naar wat je al hebt. Misschien zit er iets tussen dat weer tevoorschijn mag komen.",
 +      "**Een steen van een wandeling.** Misschien raapte je hem op om de kleur, of om hoe hij in je hand lag. Op een vensterbank of een plank kan hij je weer aan die middag herinneren.",
 +      "**Een foto.** Iemand van wie je houdt, een plek waar je bent geweest of een moment dat je niet wilt vergeten. Er hoeft geen mooie lijst omheen. Zelfs een foto achter de rand van de spiegel kan zijn plek hebben.",
@@ -76764,7 +76789,7 @@ index e0eb66c..61246bb 100644
 +  "Iets wat met de hand is gemaakt": "Something handmade",
 +};
 +
-+export const ROOMS_INTRO: string[] = isNL ? ["Na een moeilijke week kan een kamer zwaar aanvoelen, of wat vlak na een lange winter. Door één ding te veranderen wat je ruikt, ziet of hoort, kan de sfeer al anders worden.", "Begin bij hoe de kamer voor jou nu aanvoelt.", "Geuren, kleuren, klanken en kristallen volgen deze vier, zodat je er één kunt kiezen of een paar kunt combineren. Planten volgen juist de kamers, en de laatste twee pagina's gaan over wat je al in huis hebt.", "Waar iets uit onderzoek bekend is, staat dat erbij. De rest komt uit oude tradities of uit wat mensen zelf opmerken. Je ontdekt vanzelf wat bij jou past."] : ROOMS_INTRO_EN;
++export const ROOMS_INTRO: string[] = isNL ? ["Na een moeilijke week kan een kamer zwaar aanvoelen, of wat vlak na een lange winter. Door één ding te veranderen wat je ruikt, ziet of hoort, kan de sfeer al anders worden.", "Begin bij hoe de kamer voor jou nu aanvoelt.", "Geuren, kleuren, klanken en kristallen zijn ingedeeld in deze vier groepen, zodat je er één kunt kiezen of een paar kunt combineren. Planten volgen juist de kamers, en de laatste twee pagina's gaan over wat je al in huis hebt.", "Waar iets uit onderzoek bekend is, staat dat erbij. De rest komt uit oude tradities of uit wat mensen zelf opmerken. Je ontdekt vanzelf wat bij jou past."] : ROOMS_INTRO_EN;
 +export const ROOMS_FOUR: string[] = isNL ? ["Voelt hij gespannen of druk? Kies iets voor een zachtere sfeer.", "Voelt hij onrustig of rommelig? Kies iets voor houvast.", "Voelt hij bedompt of vastgelopen? Kies iets voor ruimte.", "Voelt hij vlak of wat grijs? Kies iets voor wat levendigheid."] : ROOMS_FOUR_EN;
 +export const ROOMS_ITEMS: RoomsItem[] = isNL
 +  ? ROOMS_ITEMS_EN.map((i) => (NL_ITEMS[i.key] ? { ...i, ...NL_ITEMS[i.key] } : i))
@@ -76774,7 +76799,7 @@ index e0eb66c..61246bb 100644
    return ROOMS_ITEMS.find((s) => s.key === key);
  }
 diff --git a/frontend/src/thoughts.ts b/frontend/src/thoughts.ts
-index 87df5d7..ad8bfeb 100644
+index 87df5d7..665dfdc 100644
 --- a/frontend/src/thoughts.ts
 +++ b/frontend/src/thoughts.ts
 @@ -5,6 +5,7 @@
@@ -76847,7 +76872,7 @@ index 87df5d7..ad8bfeb 100644
 +  },
 +  "cupboard": {
 +    title: "De kast",
-+    question: "Wat kan erin, als er iets uit gaat?",
++    question: "Wat kan erin als er iets uitgaat?",
 +    thought: "Een professor bezocht ooit de zenleraar Nan-in om iets over zen te leren. Nan-in schonk hem thee in en bleef schenken toen het kopje al vol was, tot het overliep. Net als dit kopje, zei hij, zit jij vol met je eigen ideeën. Hoe kan ik je iets laten zien als je je kopje niet eerst leegmaakt? Met een kast werkt het net zo.",
 +    things: ["Schenk een kop thee in en stop ruim voor de rand.", "Denk aan iets waar je zeker van bent. Vraag iemand die er anders over denkt hoe die het ziet, en luister alleen.", "Laat één plek op de plank leeg, en laat hem een week zo."],
 +  },
@@ -76871,7 +76896,7 @@ index 87df5d7..ad8bfeb 100644
 +  },
 +  "table": {
 +    title: "De tafel",
-+    question: "Wat heb je thuis al genoeg?",
++    question: "Waar heb je thuis al genoeg van?",
 +    thought: "Lao Tzu beschreef een klein dorp waar de mensen genieten van hun eten, tevreden zijn met hun kleren, prettig wonen en plezier hebben in hun gewoontes. Ze horen de honden en hanen van het buurdorp, en toch voelen ze geen behoefte om erheen te gaan. Elders schreef hij dat wie weet dat hij genoeg heeft, rijk is.",
 +    things: ["Eet vanavond aan tafel, ook als je alleen bent, en proef wat je eet.", "Open één kast en kijk wat erin staat voordat je een boodschappenlijstje maakt.", "Zeg voordat je van tafel opstaat dank je wel voor het eten, hardop of in jezelf."],
 +  },
@@ -76903,7 +76928,7 @@ index 87df5d7..ad8bfeb 100644
 +  },
 +  "linen-cupboard": {
 +    title: "De linnenkast",
-+    question: "Wat is er in je huis nog gekleed op een ander seizoen?",
++    question: "Wat in je huis past nog bij het vorige seizoen?",
 +    thought: "In Japan waren twee dagen per jaar bedoeld om het huis van seizoen te laten wisselen, 1 juni en 1 oktober. Dat heet koromogae. De zware stoffen gingen de kast in en de lichte kwamen eruit, en in de herfst ging het andersom, met de gordijnen, het beddengoed, de kussens en soms zelfs het servies. Er werd niets nieuws gekocht. Het huis trok gewoon aan wat het al had.",
 +    things: ["Open de kast waar de dekens liggen. Welke hoort bij de komende maanden?", "Wissel één kussenhoes of plaid om voor die van de winter of de zomer.", "Vouw op wat je pas in de lente weer nodig hebt, berg het weg en kijk daarna naar de plank."],
 +  },
