@@ -1,5 +1,5 @@
 diff --git a/frontend/app/for-the-rooms/[key].tsx b/frontend/app/for-the-rooms/[key].tsx
-index 6a6d1a2..c76f9b6 100644
+index 6a6d1a2..ce93505 100644
 --- a/frontend/app/for-the-rooms/[key].tsx
 +++ b/frontend/app/for-the-rooms/[key].tsx
 @@ -17,6 +17,7 @@ import {
@@ -110,10 +110,10 @@ index 6a6d1a2..c76f9b6 100644
 +    <View style={[styles.extra, block.kind === "try" && styles.extraBand]}>
 +      <Pressable onPress={() => setOpen(!open)} hitSlop={8} style={styles.foldRow} accessibilityRole="button" accessibilityState={{ expanded: open }}>
 +        <View style={styles.foldHead}>
-+          <Text style={styles.cardTitle}>{title}</Text>
++          <Text style={styles.heading}>{title.toUpperCase()}</Text>
 +          {line ? <Text style={styles.foldLine}>{line}</Text> : null}
 +        </View>
-+        <Feather name={open ? "chevron-down" : "chevron-right"} size={20} color={T.ink} />
++        <Feather name={open ? "chevron-up" : "chevron-down"} size={20} color={T.ink} />
 +      </Pressable>
 +      {open && block.kind === "list"
 +        ? block.items.map((it) => (
@@ -145,7 +145,7 @@ index 6a6d1a2..c76f9b6 100644
    extra: { backgroundColor: "#FFFFFF", borderRadius: 18, padding: 18 },
 +  foldRow: { flexDirection: "row", alignItems: "center", gap: 12 },
 +  foldHead: { flex: 1 },
-+  foldLine: { color: colors.mutedStrong, fontFamily: fonts.serifItalic, fontSize: 15, lineHeight: 22 },
++  foldLine: { color: colors.mutedStrong, fontFamily: fonts.serifItalic, fontSize: 15, lineHeight: 22, marginTop: 6 },
    extraBand: { backgroundColor: T.band },
    extraLabel: { color: colors.mutedStrong, fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 1.4, marginBottom: 8 },
    listItem: { marginTop: 14 },
@@ -179,17 +179,17 @@ index 666081f..fd977f2 100644
  export const EXTRA_OILS: string[] = isNL ? [] : EXTRA_OILS_EN;
  export const CRYSTAL_CARE: Record<string, string> = isNL ? CRYSTAL_CARE_NL : CRYSTAL_CARE_EN;
 diff --git a/frontend/src/rooms.ts b/frontend/src/rooms.ts
-index ac25840..c45d7fa 100644
+index ac25840..7c6e62b 100644
 --- a/frontend/src/rooms.ts
 +++ b/frontend/src/rooms.ts
-@@ -224,6 +224,7 @@ const NL_ITEMS: Record<string, { title: string; teaser: string; body: string[] }
+@@ -223,6 +223,7 @@ const NL_ITEMS: Record<string, { title: string; teaser: string; body: string[] }
+       "Als je een kamer binnenkomt, is de geur vaak het eerste wat je opvalt. Soms hoef je jaren later diezelfde geur maar even te ruiken en zie je de kamer weer helemaal voor je.",
        "Geuren zijn ook zo fijn om thuis mee te spelen. Citrus doet denken aan vers fruit en zonnige dagen. Bij lavendel en kamille denk je aan zomerse velden en een kop kruidenthee in de avond. En met de warme, volle geur van hout en hars haal je iets van het bos in huis.",
        "Een kamerspray is handig als je een kamer even wilt opfrissen. Met een geurbrander of diffuser kun je wat langer van je favoriete geur genieten. Voor een diffuser zijn drie tot vijf druppels per 100 ml water meestal voldoende. Een geur kun je het beste uitproberen in de kamer waar je hem wilt gebruiken.",
-       "Kijk eerst eens wat de kamer nodig heeft.",
 +      "**Geuren per kamer**",
+       "Kijk eerst eens wat de kamer nodig heeft.",
        "**Lavendel en kamille voor een zachtere sfeer.** Lavendel en kamille worden van oudsher gebruikt aan het einde van de dag. Ze gaan ook heel mooi samen. De zachte appelgeur van kamille maakt de kruidige lavendel wat milder. Met twee druppels van elk in de diffuser, een halfuur voor het slapengaan, ruikt je slaapkamer al zacht als je naar bed gaat.",
        "**Bergamot en sinaasappel voor een frisse, levendige sfeer.** Bergamot heeft een zachte citrusgeur en sinaasappel ruikt wat voller en zoeter. Samen zijn ze fris, zonder de scherpte van citroen. Een fijne combinatie voor als je vrienden of familie ontvangt.",
-       "**Cederhout en den voor warmte en geborgenheid.** Zodra de dagen korter worden en de lampen vroeg aangaan, passen deze houtgeuren prachtig bij de woonkamer. Met een geurbrander haal je op een donkere avond de geur van een boswandeling in huis.",
 @@ -259,7 +260,7 @@ const NL_ITEMS: Record<string, { title: string; teaser: string; body: string[] }
        "**Vetiver.** Een diepe, rokerige geur van wortels en droge aarde. In India hangen in de zomer matten van gevlochten vetiverwortels in de deuropeningen. Ze worden met water besprenkeld, waardoor de warme buitenlucht wordt gekoeld en een aardse geur krijgt. Eén druppel vetiverolie is vaak al genoeg.",
        "**Wierook.** Een diepe, harsachtige geur die doet denken aan oude kerken en brandende kaarsen. Mooi voor een avond die wat bijzonderder mag zijn. De geur is vrij sterk, dus een paar druppels zijn voldoende.",
