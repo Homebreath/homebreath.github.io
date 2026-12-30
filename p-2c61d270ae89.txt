@@ -170,6 +170,28 @@ index 6a6d1a2..aa905aa 100644
    extraBand: { backgroundColor: T.band },
    extraLabel: { color: colors.mutedStrong, fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 1.4, marginBottom: 8 },
    listItem: { marginTop: 14 },
+diff --git a/frontend/src/content.nl.json b/frontend/src/content.nl.json
+index a57625a..7e731e5 100644
+--- a/frontend/src/content.nl.json
++++ b/frontend/src/content.nl.json
+@@ -701,7 +701,7 @@
+       "bold": [
+         "Zout",
+         "Florida Water",
+-        "Van azijn"
++        "Azijn"
+       ],
+       "body": [
+         "Schoonmaken",
+@@ -709,7 +709,7 @@
+         "Vul een emmer met warm water. Je kunt hier een handje Epsomzout, een scheutje Florida Water of wat schoonmaakazijn aan toevoegen. Let op bij gevoelige materialen zoals natuursteen. Azijn kan ze aantasten. Gebruik het daar dus niet.",
+         "Zout wordt over de hele wereld gebruikt om ruimtes te reinigen. Van oudsher geldt het als iets dat opneemt wat in een ruimte is achtergebleven.",
+         "Florida Water is een eau de cologne die in Noord- en Zuid-Amerika en het Caribisch gebied wordt gebruikt om ruimtes te reinigen en op te frissen.",
+-        "Van azijn geldt van oudsher dat het losmaakt wat vastzit.",
++        "Azijn wordt van oudsher gezien als iets dat losmaakt wat vastzit.",
+         "Haal de spullen van de tafels en van de vloer, zodat je overal goed bij kunt. Neem de oppervlakken af en dweil de vloer. Besteed extra aandacht aan de hoeken van de kamers, waar je tijdens de ceremonie gaat klappen.",
+         "Frisse lucht",
+         "Laat de ramen tijdens het schoonmaken openstaan. Geef het huis daarna nog minstens een kwartier de tijd om goed door te luchten. Een huis luchten voor een nieuw begin is een oud gebruik.",
 diff --git a/frontend/src/rooms-extras.ts b/frontend/src/rooms-extras.ts
 index 666081f..cd81169 100644
 --- a/frontend/src/rooms-extras.ts
