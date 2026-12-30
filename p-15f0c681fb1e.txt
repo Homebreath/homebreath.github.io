@@ -170,6 +170,61 @@ index 6a6d1a2..aa905aa 100644
    extraBand: { backgroundColor: T.band },
    extraLabel: { color: colors.mutedStrong, fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 1.4, marginBottom: 8 },
    listItem: { marginTop: 14 },
+diff --git a/frontend/app/for-the-rooms/index.tsx b/frontend/app/for-the-rooms/index.tsx
+index 79313ed..9381234 100644
+--- a/frontend/app/for-the-rooms/index.tsx
++++ b/frontend/app/for-the-rooms/index.tsx
+@@ -1,4 +1,4 @@
+-import { tr } from "@/src/i18n";
++import { isNL, tr } from "@/src/i18n";
+ import Feather from "@react-native-vector-icons/feather";
+ import { Image } from "expo-image";
+ import { useRouter } from "expo-router";
+@@ -51,8 +51,9 @@ export default function ForTheRoomsScreen() {
+           </View>
+           <Text style={styles.paragraph}>{ROOMS_INTRO[2]}</Text>
+ 
+-          {/* A real button (tester 21 nov: he didn't see that he could tap it). */}
+-          <Pressable
++          {/* A real button (tester 21 nov: he didn't see that he could tap it). Left out in
++              Dutch (Emjee 30 dec). */}
++          {isNL ? null : <Pressable
+             testID="rooms-how"
+             onPress={() => setHow((h) => !h)}
+             accessibilityRole="button"
+@@ -60,8 +61,8 @@ export default function ForTheRoomsScreen() {
+           >
+             <Text style={styles.how}>{tr("How this works", "Hoe dit werkt")}</Text>
+             <Feather name={how ? "chevron-up" : "chevron-down"} size={16} color={T.ink} />
+-          </Pressable>
+-          {how ? (
++          </Pressable>}
++          {how && !isNL ? (
+             <View style={styles.howBlock}>
+               <Text style={styles.howText}>{ROOMS_INTRO[3]}</Text>
+             </View>
+diff --git a/frontend/app/guide/reference/[key].tsx b/frontend/app/guide/reference/[key].tsx
+index 6408929..4771bd3 100644
+--- a/frontend/app/guide/reference/[key].tsx
++++ b/frontend/app/guide/reference/[key].tsx
+@@ -90,6 +90,17 @@ export default function ReferenceSectionScreen() {
+               </Text>
+               {s.file ? <Listen file={s.file} name={s.name} /> : null}
+               {s.chimes ? <Chimes /> : null}
++              {s.more?.match(/^\[\[(.+?)\]\](.+)$/) ? (
++                <Pressable
++                  testID="reference-sound-link"
++                  onPress={() => router.push(s.more!.match(/^\[\[(.+?)\]\](.+)$/)![1] as never)}
++                  accessibilityRole="link"
++                  hitSlop={8}
++                  style={({ pressed }) => [{ alignSelf: "flex-start", marginTop: 12 }, pressed && { opacity: 0.6 }]}
++                >
++                  <Text style={styles.link}>{s.more.match(/^\[\[(.+?)\]\](.+)$/)![2]}</Text>
++                </Pressable>
++              ) : null}
+             </View>
+           ))}
+         </View>
 diff --git a/frontend/src/content.nl.json b/frontend/src/content.nl.json
 index a57625a..7e731e5 100644
 --- a/frontend/src/content.nl.json
@@ -192,6 +247,133 @@ index a57625a..7e731e5 100644
          "Haal de spullen van de tafels en van de vloer, zodat je overal goed bij kunt. Neem de oppervlakken af en dweil de vloer. Besteed extra aandacht aan de hoeken van de kamers, waar je tijdens de ceremonie gaat klappen.",
          "Frisse lucht",
          "Laat de ramen tijdens het schoonmaken openstaan. Geef het huis daarna nog minstens een kwartier de tijd om goed door te luchten. Een huis luchten voor een nieuw begin is een oud gebruik.",
+diff --git a/frontend/src/reference.ts b/frontend/src/reference.ts
+index 63dba32..d8f7498 100644
+--- a/frontend/src/reference.ts
++++ b/frontend/src/reference.ts
+@@ -13,7 +13,8 @@ export type ReferenceSection = {
+   body: string[];
+   // Instruments to listen to (Sound, Emjee 17 nov). Without a file it is text only.
+   // chimes: the four element chimes can be chosen and played right here (30 dec).
+-  sounds?: { name: string; text: string; file?: ReturnType<typeof require>; chimes?: boolean }[];
++  // more: a "[[/route]]Text" link below the entry.
++  sounds?: { name: string; text: string; file?: ReturnType<typeof require>; chimes?: boolean; more?: string }[];
+ };
+ 
+ const REFERENCE_SECTIONS_EN: ReferenceSection[] = [
+@@ -151,7 +152,7 @@ const REFERENCE_SECTIONS_EN: ReferenceSection[] = [
+ ];
+ 
+ // Dutch: approved translation (6. De ceremonie, De materialen; Klank 22 nov).
+-const NL_SECTIONS: Record<string, { title: string; line: string; body: string[]; sounds?: { name: string; text: string; chimes?: boolean; hide?: boolean }[] }> = {
++const NL_SECTIONS: Record<string, { title: string; line: string; body: string[]; sounds?: { name: string; text: string; chimes?: boolean; hide?: boolean; more?: string }[] }> = {
+   air: {
+     title: "Lucht",
+     line: "Een open raam en je handen.",
+@@ -168,11 +169,11 @@ const NL_SECTIONS: Record<string, { title: string; line: string; body: string[];
+     title: "Klank",
+     line: "Hoe geluid een ruimte vult.",
+     body: [
+-      "Voelt de energie in een kamer zwaar aan? Dan kun je met de diepe klank van een gong of het ritme van een trommel de energie in beweging brengen.",
++      "Bij een space clearing gebruik je geluid om stilstaande energie in beweging te brengen. Ieder instrument heeft een eigen klank en geeft een andere sfeer aan een kamer.",
++      "Voelt de energie in een kamer zwaar aan? Kies dan eens voor de diepe klank van een gong of het ritme van een trommel.",
+       "De heldere klanken van belletjes en vingercimbalen passen mooi bij een ruimte die je wat meer lichtheid wilt geven.",
+-      "Een klankschaal heeft weer een heel eigen karakter. De toon klinkt lang na en verspreidt zich geleidelijk door de kamer.",
+       "## Luister naar de instrumenten",
+-      "Voor deze opnames zijn echte instrumenten bespeeld in een kamer. Luister eens naar de verschillende klanken en stel je daarbij een kamer in je eigen huis voor. Welke klank past daar op dit moment bij?",
++      "Luister eens naar de verschillende klanken en stel je daarbij een kamer in je eigen huis voor. Welke klank past daar op dit moment bij?",
+       "Heb je zelf geen instrument? Dan kun je tijdens Het volledige ritueel een van deze opnames afspelen bij de stap waarin je een bel of klankschaal gebruikt.",
+     ],
+     sounds: [
+@@ -181,19 +182,22 @@ const NL_SECTIONS: Record<string, { title: string; line: string; body: string[];
+       { name: "De klankschaal", text: "Eén slag vult de kamer met een klank die nog lange tijd doortrilt. Het is fijn om er even bij te zitten en te luisteren tot het helemaal stil is." },
+       { name: "De gong", text: "Een volle klank die langzaam aanzwelt en daarna weer wegsterft. In Homebreath hoor je de gong ook aan het begin van de seizoensceremonies." },
+       { name: "Olifantenbellen", text: "Kleine belletjes van messing met een lage, ronde toon. Als je ze zachtjes schudt, gaat het geluid met je mee van de ene hoek naar de andere." },
+-      { name: "Vingercimbalen", text: "Twee kleine metalen bekkens die je tegen elkaar tikt. De heldere, hoge toon klinkt door tot boven in de hoeken." },
+-      { name: "De handtrommel", text: "Een diepe, gelijkmatige slag met een voller geluid dan de andere instrumenten. Bij space clearing past deze klank bij een ruimte die lange tijd afgesloten is geweest." },
+-      { name: "Windgongen", text: "Vier windgongen die naar de elementen zijn genoemd, elk gestemd op een paar tonen. Aarde klinkt warm en laag, Water zacht, Lucht licht en Vuur helder. Meer over elke klank lees je in het onderdeel Voor de kamers.", chimes: true },
++      { name: "Vingercimbalen", text: "Twee kleine metalen bekkens die je tegen elkaar tikt. De heldere, hoge toon klinkt lang na." },
++      { name: "De handtrommel", text: "De handtrommel heeft een diepe, volle klank. Bij een space clearing past deze klank goed bij een ruimte die lange tijd afgesloten is geweest." },
++      { name: "Windgongen", text: "Vier windgongen die naar de elementen zijn genoemd. Aarde klinkt warm en laag, Water zacht, Lucht licht en Vuur helder.", chimes: true, more: "[[/for-the-rooms/chimes]]Lees meer over de windgongen in de gids ›" },
+     ],
+   },
+   fire: {
+     title: "Vuur",
+     line: "Eén kaars op een plek waar je de vlam goed ziet.",
+     body: [
+-      "Zet een kaars op je altaar of op een andere plek waar je de vlam tijdens het rondlopen goed kunt zien.",
+-      "Met het aansteken van de kaars begint de ceremonie in deze kamer. Kijk even naar de vlam voordat je langs de muren en door de hoeken gaat.",
+-      "Aan het einde van je ronde keer je terug naar de kaars. Blijf nog even zitten en kijk naar de vlam voordat je de kaars dooft.",
++      "Het element vuur staat voor warmte, licht en verandering. Het heeft de kracht om iets wat er was om te vormen tot iets nieuws.",
++      "Bij een space clearing kun je de vlam van een kaars gebruiken om stil te staan bij wat je in je huis wilt loslaten en waar je ruimte voor wilt maken.",
++      "Zet de kaars op je altaar, op een plek waar je de vlam tijdens het rondlopen goed kunt zien.",
++      "Met het aansteken van de kaars begint de ceremonie in deze kamer. Kijk even naar de vlam en denk aan wat je deze kamer toewenst.",
++      "Aan het einde van je ronde keer je terug naar de kaars. Blijf nog even zitten en voel hoe het is om nu in deze kamer te zijn. Doof daarna de kaars.",
+       "Laat een brandende kaars nooit onbeheerd achter.",
++      "[[/guide/the_flame]]Meer over de betekenis van kaarslicht lees je bij De vlam in de gids ›",
+     ],
+   },
+   earth: {
+@@ -210,6 +214,7 @@ const NL_SECTIONS: Record<string, { title: string; line: string; body: string[];
+     title: "Water",
+     line: "Met een verstuiver of een kom.",
+     body: [
++      "Het element water staat voor zuivering, vernieuwing en het loslaten van emoties. Bij een space clearing gebruik je water om je huis energetisch te reinigen.",
+       "Met een verstuiver kun je wat water langs de muren en in de hoeken verspreiden. Je kunt ook een kommetje water meenemen tijdens je ronde. Doop een takje rozemarijn of een ander takje uit je tuin in het water en laat onderweg een paar druppels vallen.",
+       "De kom met water op je altaar heeft een andere bedoeling. Deze blijft tijdens de ceremonie staan. Blijf even bij de kom zitten en denk aan wat je je huis toewenst.",
+     ],
+@@ -218,8 +223,10 @@ const NL_SECTIONS: Record<string, { title: string; line: string; body: string[];
+     title: "Rook",
+     line: "Reinigen met geur en rook.",
+     body: [
+-      "Zet een raam open voordat je wierook of palo santo aansteekt. Loop langzaam langs de muren en neem de rook mee door alle hoeken, in de richting van het open raam.",
+-      "Wierook en palo santo kunnen nog een tijdje blijven smeulen. Doof het brandende uiteinde in een hittebestendig schaaltje en zorg dat het helemaal uit is voordat je de kamer verlaat.",
++      "Bij een space clearing gebruik je de rook van wierook of palo santo om je huis energetisch te reinigen.",
++      "Zet voordat je begint een raam open. Met de rook die naar buiten trekt, kun je ook in gedachten loslaten wat je niet langer in je huis wilt vasthouden.",
++      "Steek de wierook of palo santo aan en loop langzaam langs de muren. Laat de rook ook in de hoeken komen. Neem wat meer tijd voor de plekken die zwaar of onprettig aanvoelen. Eindig je ronde bij het open raam.",
++      "Wierook en palo santo kunnen nog een tijdje blijven smeulen. Doof het brandende uiteinde in een hittebestendig schaaltje en controleer of het helemaal uit is voordat je de kamer verlaat.",
+     ],
+   },
+   stones: {
+@@ -239,18 +246,22 @@ const NL_SECTIONS: Record<string, { title: string; line: string; body: string[];
+     title: "Schoonmaken",
+     line: "Een schoon huis om mee te beginnen.",
+     body: [
+-      "Een space clearing begint met een schoon huis. Neem rustig de tijd om de kamers schoon te maken. Het is fijn om tijdens het schoonmaken al met je aandacht bij je huis te zijn. Tegen de tijd dat je de emmer wegzet, ziet het er vaak al heel anders uit.",
+-      "Leg de avond ervoor de doeken, de emmer, het zout en de verstuiver alvast klaar. Dan hoef je er de volgende ochtend niet meer naar te zoeken.",
++      "Voordat je met een space clearing begint, maak je je huis schoon. Dat kun je ook een dag van tevoren doen.",
++      "Aan een emmer water kun je een handje Epsomzout, een scheutje Florida Water of wat schoonmaakazijn toevoegen. Kijk wel of het middel geschikt is voor het oppervlak dat je schoonmaakt. Gebruik geen azijn op natuursteen.",
++      "Neem de tijd om ook de hoeken, de plinten en de plekken achter deuren en meubels schoon te maken.",
++      "Let tijdens het schoonmaken eens op hoe je je in de verschillende kamers voelt. Misschien zijn er plekken die je tijdens de ceremonie wat extra aandacht wilt geven.",
+     ],
+   },
+   altar: {
+     title: "Het altaar",
+-    line: "Een vrijgemaakte plek in het midden.",
++    line: "Een centrale plek tijdens de ceremonie.",
+     body: [
+-      "Zet een klein tafeltje of een laag krukje midden in de ruimte. Heb je daar weinig plek, kies dan een rustig hoekje bij de muur.",
+-      "Maak het oppervlak schoon en leg de materialen klaar die je tijdens de ceremonie wilt gebruiken. Er zijn geen vaste regels voor wat er op je altaar hoort te staan. Voeg gerust iets toe dat voor jou een bijzondere betekenis heeft, zoals een steen, een foto of een sieraad.",
+-      "In elke kamer begin je bij het altaar. Steek hier de kaars aan voordat je aan je ronde begint.",
+-      "Ben je klaar met je ronde? Ga dan terug naar het altaar, doof de kaars en leg even je hand op een van de voorwerpen terwijl je rustig ademhaalt. Daarna neem je je spullen mee naar de volgende kamer.",
++      "Het altaar is de plek waar je de ceremonie begint en afsluit. Hier neem je even de tijd om stil te staan bij wat er in deze kamer is gebeurd en wat je de ruimte en jezelf toewenst.",
++      "De voorwerpen op je altaar kunnen daar iets over vertellen. Een foto van iemand die je dierbaar is, een kristal met een bijzondere betekenis of de eerste bloemen uit je eigen tuin.",
++      "Zet een klein tafeltje of een laag krukje midden in de kamer. Heb je daar weinig ruimte voor? Kies dan een rustig plekje langs de muur.",
++      "Maak het oppervlak schoon en zet de materialen klaar die je tijdens de ceremonie wilt gebruiken. Geef ook je persoonlijke voorwerpen een plek op het altaar.",
++      "In iedere kamer begin je bij het altaar. Steek de kaars aan en neem even de tijd voor je intentie voordat je aan je ronde begint.",
++      "Aan het einde van je ronde keer je terug naar het altaar. Leg je hand op een van de voorwerpen en adem een paar keer rustig in en uit. Doof de kaars en neem je spullen mee naar de volgende kamer. Ook daar begin je bij het altaar met het aansteken van de kaars.",
+     ],
+   },
+   secondhand: {
+@@ -290,7 +301,7 @@ function inDutch(s: ReferenceSection): ReferenceSection {
+     title: nl.title,
+     line: nl.line,
+     body: nl.body,
+-    sounds: s.sounds?.map((x, i) => ({ ...x, name: nl.sounds?.[i]?.name ?? x.name, text: nl.sounds?.[i]?.text ?? x.text, chimes: nl.sounds?.[i]?.chimes ?? x.chimes })).filter((_, i) => !nl.sounds?.[i]?.hide),
++    sounds: s.sounds?.map((x, i) => ({ ...x, name: nl.sounds?.[i]?.name ?? x.name, text: nl.sounds?.[i]?.text ?? x.text, chimes: nl.sounds?.[i]?.chimes ?? x.chimes, more: nl.sounds?.[i]?.more ?? x.more })).filter((_, i) => !nl.sounds?.[i]?.hide),
+   };
+ }
+ 
 diff --git a/frontend/src/rooms-extras.ts b/frontend/src/rooms-extras.ts
 index 666081f..cd81169 100644
 --- a/frontend/src/rooms-extras.ts
