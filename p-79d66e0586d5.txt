@@ -1,0 +1,210 @@
+diff --git a/frontend/app/for-the-rooms/[key].tsx b/frontend/app/for-the-rooms/[key].tsx
+index 6a6d1a2..c76f9b6 100644
+--- a/frontend/app/for-the-rooms/[key].tsx
++++ b/frontend/app/for-the-rooms/[key].tsx
+@@ -17,6 +17,7 @@ import {
+   CRYSTAL_CARE,
+   CRYSTAL_PHOTO,
+   ENTRY_PHOTO,
++  ENTRY_SEASON_NL,
+   EXTRA_OILS,
+   MATERIAL_PHOTO,
+   PLANT_PHOTO,
+@@ -36,7 +37,8 @@ const T = PALETTE.rooms;
+ const HERO_TOP: Record<string, string> = { oils: "50%", things: "50%", materials: "80%", colour: "68%", chimes: "30%", stones: "55%", plants: "55%" };
+ 
+ // `key`: the English name, under which photos, swatches, care lines and sounds are filed.
+-type Entry = { name: string; key: string; label: string; text: string };
++// `sub`: a small heading above the entry, when it shares its button with another one.
++type Entry = { name: string; key: string; label: string; text: string; sub?: string };
+ type Block =
+   | { kind: "para"; text: string }
+   | { kind: "italic"; text: string }
+@@ -51,7 +53,7 @@ function parseEntry(p: string): Entry {
+   if (isNL) {
+     const nlHead = label.replace(/\.$/, "").split(/, voor |, om |:/)[0].trim();
+     const nlName = ROOM_BUTTON_NL[nlHead] ?? nlHead;
+-    return { name: nlName, key: ENTRY_KEY_NL[nlName] ?? nlName, label, text: m[2] };
++    return { name: nlName, key: ENTRY_KEY_NL[nlName] ?? nlName, label, text: m[2], sub: ENTRY_SEASON_NL[nlHead] };
+   }
+   const head = label.replace(/\.$/, "").split(/, to |:/)[0].split(/, (?=to )/)[0].trim();
+   const name = ROOM_BUTTON[head] ?? head;
+@@ -106,7 +108,11 @@ export default function RoomsItemScreen() {
+   if (!item || !key) return <ErrorState message={tr("Couldn't open this page.", "Het openen van deze pagina is niet gelukt.")} onRetry={() => router.back()} />;
+   if (gated) return null;
+ 
+-  let hintShown = false;
++  // The tap hint goes under the last heading: the one above the long list ("All the oils").
++  const hintAt = blocks.reduce((at, b, i) => (b.kind === "heading" ? i : at), -1);
++  // Dutch Oils and scent: the blocks at the bottom stay closed until tapped, so they don't
++  // read as part of the oil that is open above them (Emjee 30 dec).
++  const folded = isNL && key === "oils";
+   // Blocks with `with` belong in the open card of those buttons; the rest stay at the bottom.
+   const extras = (ROOMS_EXTRAS[key] ?? []).filter((x) => x.kind === "list" || x.kind === "note" || !x.with);
+   const inCard = (ROOMS_EXTRAS[key] ?? []).filter((x) => (x.kind === "try" || x.kind === "tradition") && x.with);
+@@ -140,8 +146,7 @@ export default function RoomsItemScreen() {
+             if (b.kind === "para") return <Text key={i} style={styles.paragraph}>{b.text}</Text>;
+             if (b.kind === "italic") return <Text key={i} style={styles.italic}>{b.text}</Text>;
+             if (b.kind === "heading") {
+-              const hint = !hintShown && TAP_HINT[key] ? TAP_HINT[key] : null;
+-              if (hint) hintShown = true;
++              const hint = i === hintAt && TAP_HINT[key] ? TAP_HINT[key] : null;
+               return (
+                 <View key={i} style={styles.headingWrap}>
+                   <Text style={styles.heading}>{b.text.toUpperCase()}</Text>
+@@ -164,9 +169,7 @@ export default function RoomsItemScreen() {
+           })}
+ 
+           {extras.length ? <View style={styles.extrasRule} /> : null}
+-          {extras.map((x, i) => (
+-            <Extra key={i} block={x} />
+-          ))}
++          {extras.map((x, i) => (folded ? <Fold key={i} block={x} /> : <Extra key={i} block={x} />))}
+         </View>
+       </ScrollView>
+     </View>
+@@ -176,8 +179,15 @@ export default function RoomsItemScreen() {
+ // Round photo in the open card, per page (a name like Terracotta is both a color and a material).
+ const ROUND_PHOTO: Record<string, Record<string, number>> = { stones: CRYSTAL_PHOTO, plants: PLANT_PHOTO, materials: MATERIAL_PHOTO };
+ 
+-function ButtonGroup({ page, entries, inCard }: { page: string; entries: Entry[]; inCard: ExtraBlock[] }) {
++function ButtonGroup({ page, entries: list, inCard }: { page: string; entries: Entry[]; inCard: ExtraBlock[] }) {
+   const styles = useStyles();
++  // Entries with a `sub` and the same name share one button and open together.
++  const entries: (Entry & { more: Entry[] })[] = [];
++  for (const x of list) {
++    const first = x.sub ? entries.find((g) => g.sub && g.name === x.name) : undefined;
++    if (first) first.more.push(x);
++    else entries.push({ ...x, more: [] });
++  }
+   const swatches = page === "colour";
+   const sounds = page === "chimes";
+   const [open, setOpen] = useState(0);
+@@ -217,8 +227,13 @@ function ButtonGroup({ page, entries, inCard }: { page: string; entries: Entry[]
+           {photo ? <Image source={photo} style={styles.openPhoto} contentFit="cover" /> : null}
+           {round ? <Image source={round} style={styles.roundPhoto} contentFit="cover" /> : null}
+           {big ? <View style={[styles.bigSwatch, { backgroundColor: big }]} /> : null}
+-          <Text style={styles.openTitle}>{e.label}</Text>
+-          <Text style={styles.openText}>{e.text}</Text>
++          {[e, ...e.more].map((x, j) => (
++            <View key={x.label} style={j ? styles.openNext : undefined}>
++              {x.sub ? <Text style={styles.extraLabel}>{x.sub.toUpperCase()}</Text> : null}
++              <Text style={styles.openTitle}>{x.label}</Text>
++              <Text style={styles.openText}>{x.text}</Text>
++            </View>
++          ))}
+           {care ? <Text style={styles.care}>{care}</Text> : null}
+           {here.map((x, j) => (
+             <View key={j} style={styles.inCard}>
+@@ -233,6 +248,34 @@ function ButtonGroup({ page, entries, inCard }: { page: string; entries: Entry[]
+   );
+ }
+ 
++// A bottom block as one closed row (title, a line below it, a chevron) that opens on tap.
++function Fold({ block }: { block: ExtraBlock }) {
++  const styles = useStyles();
++  const [open, setOpen] = useState(false);
++  const title = block.kind === "list" ? block.heading : block.kind === "try" ? "Probeer eens" : block.kind === "tradition" ? block.label : block.title;
++  const line = block.kind === "list" ? block.intro : block.kind === "note" ? undefined : block.title;
++  return (
++    <View style={[styles.extra, block.kind === "try" && styles.extraBand]}>
++      <Pressable onPress={() => setOpen(!open)} hitSlop={8} style={styles.foldRow} accessibilityRole="button" accessibilityState={{ expanded: open }}>
++        <View style={styles.foldHead}>
++          <Text style={styles.cardTitle}>{title}</Text>
++          {line ? <Text style={styles.foldLine}>{line}</Text> : null}
++        </View>
++        <Feather name={open ? "chevron-down" : "chevron-right"} size={20} color={T.ink} />
++      </Pressable>
++      {open && block.kind === "list"
++        ? block.items.map((it) => (
++            <View key={it.name} style={styles.listItem}>
++              <Text style={styles.cardTitle}>{it.name}</Text>
++              <Text style={styles.cardText}>{it.text}</Text>
++            </View>
++          ))
++        : null}
++      {open && block.kind !== "list" ? <Text style={[styles.cardText, styles.listItem]}>{block.text}</Text> : null}
++    </View>
++  );
++}
++
+ function Extra({ block }: { block: ExtraBlock }) {
+   const styles = useStyles();
+   if (block.kind === "list") {
+@@ -317,6 +360,7 @@ const useStyles = makeStyles((colors) => ({
+   openPhoto: { width: "100%", height: 260, borderRadius: 12, marginBottom: 14 },
+   openTitle: { color: T.ink, fontFamily: fonts.sansBold, fontSize: 15, lineHeight: 21, marginBottom: 6 },
+   openText: { color: colors.onSurface, fontFamily: fonts.serif, fontSize: 17, lineHeight: 26 },
++  openNext: { marginTop: 22 },
+   care: { color: colors.mutedStrong, fontFamily: fonts.serif, fontSize: 15, lineHeight: 22, marginTop: 10 },
+   inCard: { marginTop: 14 },
+   cards: { gap: 12 },
+@@ -325,6 +369,9 @@ const useStyles = makeStyles((colors) => ({
+   cardText: { color: colors.onSurface, fontFamily: fonts.serif, fontSize: 17, lineHeight: 26 },
+   extrasRule: { height: 1, backgroundColor: T.band, marginVertical: 6 },
+   extra: { backgroundColor: "#FFFFFF", borderRadius: 18, padding: 18 },
++  foldRow: { flexDirection: "row", alignItems: "center", gap: 12 },
++  foldHead: { flex: 1 },
++  foldLine: { color: colors.mutedStrong, fontFamily: fonts.serifItalic, fontSize: 15, lineHeight: 22 },
+   extraBand: { backgroundColor: T.band },
+   extraLabel: { color: colors.mutedStrong, fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 1.4, marginBottom: 8 },
+   listItem: { marginTop: 14 },
+diff --git a/frontend/src/rooms-extras.ts b/frontend/src/rooms-extras.ts
+index 666081f..fd977f2 100644
+--- a/frontend/src/rooms-extras.ts
++++ b/frontend/src/rooms-extras.ts
+@@ -341,8 +341,8 @@ export const ROOM_BUTTON_NL: Record<string, string> = {
+   "De woonkamer": "Woonkamer",
+   // Oils and scent: the scent comes first in the card heading, the room is on the button (Emjee 30 dec).
+   "Lavendel en kamille voor een zachtere sfeer": "Slaapkamer",
+-  "Bergamot en sinaasappel voor een frisse, levendige sfeer": "Woonkamer · lente en zomer",
+-  "Cederhout en den voor warmte en geborgenheid": "Woonkamer · herfst en winter",
++  "Bergamot en sinaasappel voor een frisse, levendige sfeer": "Woonkamer",
++  "Cederhout en den voor warmte en geborgenheid": "Woonkamer",
+   "Citroen en limoen om op te frissen": "Keuken",
+   "Eucalyptus en citroen voor frisse lucht": "Badkamer",
+   "Pepermunt en rozemarijn om wakker te worden": "Werkplek",
+@@ -353,6 +353,13 @@ export const ROOM_BUTTON_NL: Record<string, string> = {
+   "De hal": "Hal",
+ };
+ 
++// Two entries behind one button (one Woonkamer, both seasons below each other; Emjee 30 dec):
++// the small heading above each of them in the open card.
++export const ENTRY_SEASON_NL: Record<string, string> = {
++  "Bergamot en sinaasappel voor een frisse, levendige sfeer": "Lente en zomer",
++  "Cederhout en den voor warmte en geborgenheid": "Herfst en winter",
++};
++
+ // The Dutch "All the oils" already holds all of them, in Dutch alphabetical order.
+ export const EXTRA_OILS: string[] = isNL ? [] : EXTRA_OILS_EN;
+ export const CRYSTAL_CARE: Record<string, string> = isNL ? CRYSTAL_CARE_NL : CRYSTAL_CARE_EN;
+diff --git a/frontend/src/rooms.ts b/frontend/src/rooms.ts
+index ac25840..c45d7fa 100644
+--- a/frontend/src/rooms.ts
++++ b/frontend/src/rooms.ts
+@@ -224,6 +224,7 @@ const NL_ITEMS: Record<string, { title: string; teaser: string; body: string[] }
+       "Geuren zijn ook zo fijn om thuis mee te spelen. Citrus doet denken aan vers fruit en zonnige dagen. Bij lavendel en kamille denk je aan zomerse velden en een kop kruidenthee in de avond. En met de warme, volle geur van hout en hars haal je iets van het bos in huis.",
+       "Een kamerspray is handig als je een kamer even wilt opfrissen. Met een geurbrander of diffuser kun je wat langer van je favoriete geur genieten. Voor een diffuser zijn drie tot vijf druppels per 100 ml water meestal voldoende. Een geur kun je het beste uitproberen in de kamer waar je hem wilt gebruiken.",
+       "Kijk eerst eens wat de kamer nodig heeft.",
++      "**Geuren per kamer**",
+       "**Lavendel en kamille voor een zachtere sfeer.** Lavendel en kamille worden van oudsher gebruikt aan het einde van de dag. Ze gaan ook heel mooi samen. De zachte appelgeur van kamille maakt de kruidige lavendel wat milder. Met twee druppels van elk in de diffuser, een halfuur voor het slapengaan, ruikt je slaapkamer al zacht als je naar bed gaat.",
+       "**Bergamot en sinaasappel voor een frisse, levendige sfeer.** Bergamot heeft een zachte citrusgeur en sinaasappel ruikt wat voller en zoeter. Samen zijn ze fris, zonder de scherpte van citroen. Een fijne combinatie voor als je vrienden of familie ontvangt.",
+       "**Cederhout en den voor warmte en geborgenheid.** Zodra de dagen korter worden en de lampen vroeg aangaan, passen deze houtgeuren prachtig bij de woonkamer. Met een geurbrander haal je op een donkere avond de geur van een boswandeling in huis.",
+@@ -259,7 +260,7 @@ const NL_ITEMS: Record<string, { title: string; teaser: string; body: string[] }
+       "**Vetiver.** Een diepe, rokerige geur van wortels en droge aarde. In India hangen in de zomer matten van gevlochten vetiverwortels in de deuropeningen. Ze worden met water besprenkeld, waardoor de warme buitenlucht wordt gekoeld en een aardse geur krijgt. Eén druppel vetiverolie is vaak al genoeg.",
+       "**Wierook.** Een diepe, harsachtige geur die doet denken aan oude kerken en brandende kaarsen. Mooi voor een avond die wat bijzonderder mag zijn. De geur is vrij sterk, dus een paar druppels zijn voldoende.",
+       "**Ylang-ylang.** Zoet en vol, zoals tropische bloemen in de nacht. Een heerlijke geur bij een avondbad. Begin met één druppel, want de bloemengeur kan al snel overheersen.",
+-      "*Sommige oliën zijn niet veilig voor huisdieren. Controleer dit voordat je een diffuser gebruikt. Laat een geurbrander nooit branden als je het huis verlaat.*",
++      "*Sommige oliën zijn niet veilig voor huisdieren. Controleer dit voordat je een diffuser gebruikt. Laat een brandende geurbrander nooit onbeheerd achter.*",
+     ],
+   },
+   plants: {
+@@ -408,8 +409,6 @@ const NL_ITEMS: Record<string, { title: string; teaser: string; body: string[] }
+ export const ENTRY_KEY_NL: Record<string, string> = {
+   "Slaapkamer": "Bedroom",
+   "Woonkamer": "Living room",
+-  "Woonkamer · lente en zomer": "Living room",
+-  "Woonkamer · herfst en winter": "Living room, colder months",
+   "Keuken": "Kitchen",
+   "Badkamer": "Bathroom",
+   "Werkplek": "Desk",
