@@ -171,7 +171,7 @@ index 6a6d1a2..aa905aa 100644
    extraLabel: { color: colors.mutedStrong, fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 1.4, marginBottom: 8 },
    listItem: { marginTop: 14 },
 diff --git a/frontend/src/rooms-extras.ts b/frontend/src/rooms-extras.ts
-index 666081f..9fbf3a3 100644
+index 666081f..cd81169 100644
 --- a/frontend/src/rooms-extras.ts
 +++ b/frontend/src/rooms-extras.ts
 @@ -11,7 +11,10 @@ export type ExtraBlock =
@@ -186,7 +186,7 @@ index 666081f..9fbf3a3 100644
  
  // Eleven new oils, each with its own moment (N). Merged alphabetically into "All the oils".
  const EXTRA_OILS_EN: string[] = [
-@@ -236,19 +239,29 @@ const ROOMS_EXTRAS_EN: Record<string, ExtraBlock[]> = {
+@@ -236,19 +239,32 @@ const ROOMS_EXTRAS_EN: Record<string, ExtraBlock[]> = {
  const ROOMS_EXTRAS_NL: Record<string, ExtraBlock[]> = {
    oils: [
      {
@@ -201,6 +201,9 @@ index 666081f..9fbf3a3 100644
          { name: "Sinaasappelschil op de verwarming", text: "Bewaar na het eten van een sinaasappel een paar stukjes schil en leg ze op een warme radiator. Terwijl de schil droogt, verspreidt zich een subtiele sinaasappelgeur door de kamer." },
          { name: "Na de regen", text: "Zet het raam open zodra de regen ophoudt. Laat de geur van natte aarde en bladeren naar binnen waaien." },
          { name: "Een stuk zeep in de la", text: "Leg een stuk van je favoriete zeep zonder verpakking tussen de handdoeken of lakens. Iedere keer dat je de la opent, komt de geur je tegemoet. En je linnengoed gaat er ook zo lekker van ruiken." },
++        { name: "Een bosje lavendel", text: "Bind een paar takjes lavendel bij elkaar en hang ze te drogen in de slaapkamer. Als je af en toe met je vingers langs de bloemetjes strijkt, komt de geur weer vrij." },
++        { name: "De geur van buiten", text: "Hang je beddengoed op een mooie dag buiten te drogen. Die frisse geur van de buitenlucht ruik je 's avonds nog als je onder de lakens kruipt." },
++        { name: "Een schaal met kweeperen", text: "Kweeperen hebben een heerlijke geur die een beetje aan appels, peren en bloemen doet denken. Leg er in het najaar een paar in een mooie schaal in de woonkamer." },
        ],
 +      }],
      },
@@ -217,7 +220,7 @@ index 666081f..9fbf3a3 100644
      },
    ],
    things: [
-@@ -264,37 +277,61 @@ const ROOMS_EXTRAS_NL: Record<string, ExtraBlock[]> = {
+@@ -264,21 +280,40 @@ const ROOMS_EXTRAS_NL: Record<string, ExtraBlock[]> = {
      },
    ],
    colour: [
@@ -253,15 +256,12 @@ index 666081f..9fbf3a3 100644
      {
 +      kind: "fold",
 +      title: "Zo houd je je planten mooi",
-+      line: "Soms staat een plant er ineens wat zielig bij, terwijl je toch echt je best doet om er goed voor te zorgen.",
++      line: "Vier tips voor de verzorging van je planten.",
 +      blocks: [{
        kind: "list",
        heading: "Zo houd je je planten mooi",
--      intro: "Soms staat een plant er ineens wat zielig bij, terwijl je toch echt je best doet om er goed voor te zorgen. Aan de bladeren en de potgrond zie je meestal al wat er aan de hand is.",
-+      intro: "Aan de bladeren en de potgrond zie je meestal al wat er aan de hand is.",
-       items: [
-         { name: "Voel aan de aarde", text: "Twijfel je of je plant water nodig heeft? Steek je vinger tot het eerste kootje in de potgrond. Als de aarde daar nog vochtig is, kun je beter even wachten met water geven. Slappe, gele bladeren wijzen vaak op te veel water. Droge, bruine randjes kunnen betekenen dat de plant te weinig water krijgt." },
-         { name: "Draai de pot", text: "Is je plant na een tijdje helemaal scheef gegroeid? Waarschijnlijk groeit de plant naar het raam toe. Als je de pot iedere week of om de twee weken een kwartslag draait, krijgt ook de andere kant voldoende licht." },
+       intro: "Soms staat een plant er ineens wat zielig bij, terwijl je toch echt je best doet om er goed voor te zorgen. Aan de bladeren en de potgrond zie je meestal al wat er aan de hand is.",
+@@ -288,20 +323,26 @@ const ROOMS_EXTRAS_NL: Record<string, ExtraBlock[]> = {
          { name: "Kijk naar het licht", text: "Aan lange, dunne stengels en kleine nieuwe blaadjes kun je vaak zien dat een plant meer daglicht nodig heeft. Bleke of verbrande plekken op de bladeren kunnen juist wijzen op te felle zon. Probeer eens een andere plek, iets dichter bij het raam of wat verder ervan af." },
          { name: "Minder in de winter", text: "In de winter hebben de meeste kamerplanten minder water nodig, omdat ze in de donkere maanden langzamer groeien. Staat er een plant vlak naast de verwarming? Zoek dan voor de wintermaanden een ander plekje." },
        ],
@@ -281,15 +281,16 @@ index 666081f..9fbf3a3 100644
        items: [
          { name: "Voor een zachtere sfeer: rozenkwarts en amethist", text: "Het lichte roze van rozenkwarts en het diepe paars van amethist vormen samen een subtiele kleurencombinatie voor op je nachtkastje." },
          { name: "Voor houvast: rookkwarts en versteend hout", text: "Een paar voor in de hal. Het doorschijnende bruin van rookkwarts past goed bij de natuurlijke kleuren en de nog zichtbare houtnerf van versteend hout." },
-@@ -302,6 +339,7 @@ const ROOMS_EXTRAS_NL: Record<string, ExtraBlock[]> = {
+         { name: "Voor ruimte: bergkristal en seleniet", text: "Op een plank in de woonkamer waar daglicht op valt, kun je goed zien hoe verschillend deze kristallen zijn. Bergkristal vangt het licht en seleniet heeft die zachte glans van melkglas. Seleniet kan slecht tegen vocht en hoort daarom liever niet in de badkamer." },
          { name: "Voor wat levendigheid: citrien en zonnesteen", text: "Een beetje goudgeel en oranje op een lichte plank in de keuken. De heldere kleur van citrien komt prachtig uit naast de kleine glinsteringen van zonnesteen. Zoek een plek uit de felle zon." },
-         { name: "Voor ruimte en wat levendigheid: fluoriet en pyriet", text: "De groene en paarse banden van fluoriet vormen een verrassende mix met de kleine, metaalachtige kubusjes van pyriet. Twee kristallen om naast je beeldscherm te zetten, zeker op een dag waarop je veel werk voor de boeg hebt." },
+-        { name: "Voor ruimte en wat levendigheid: fluoriet en pyriet", text: "De groene en paarse banden van fluoriet vormen een verrassende mix met de kleine, metaalachtige kubusjes van pyriet. Twee kristallen om naast je beeldscherm te zetten, zeker op een dag waarop je veel werk voor de boeg hebt." },
++        { name: "Voor ruimte en wat levendigheid: fluoriet en pyriet", text: "De groene en paarse banden van fluoriet vormen een verrassende combinatie met de kleine goudkleurige kubusjes van pyriet. Twee kristallen om naast je beeldscherm te zetten op een dag waarop je je goed wilt kunnen concentreren." },
        ],
 +      }],
      },
      { kind: "note", title: "Kleine kristallen", text: "Houd kleine kristallen buiten bereik van jonge kinderen en huisdieren." },
    ],
-@@ -320,9 +358,9 @@ const ROOMS_EXTRAS_NL: Record<string, ExtraBlock[]> = {
+@@ -320,9 +361,9 @@ const ROOMS_EXTRAS_NL: Record<string, ExtraBlock[]> = {
  const CRYSTAL_CARE_NL: Record<string, string> = {
    Selenite: "Seleniet kan slecht tegen water. Bewaar het op een droge plek.",
    Pyrite: "Ook pyriet kan slecht tegen water. Houd het daarom droog.",
@@ -302,7 +303,7 @@ index 666081f..9fbf3a3 100644
    Citrine: "Citrien kan verkleuren in fel zonlicht. Veel citrien die je in winkels tegenkomt, is amethist die door verhitting een gele kleur heeft gekregen.",
    "Clear quartz": "Een heldere bol van bergkristal kan zonlicht bundelen als een vergrootglas. Zet de bol daarom uit de directe zon.",
  };
-@@ -341,8 +379,8 @@ export const ROOM_BUTTON_NL: Record<string, string> = {
+@@ -341,8 +382,8 @@ export const ROOM_BUTTON_NL: Record<string, string> = {
    "De woonkamer": "Woonkamer",
    // Oils and scent: the scent comes first in the card heading, the room is on the button (Emjee 30 dec).
    "Lavendel en kamille voor een zachtere sfeer": "Slaapkamer",
@@ -313,7 +314,7 @@ index 666081f..9fbf3a3 100644
    "Citroen en limoen om op te frissen": "Keuken",
    "Eucalyptus en citroen voor frisse lucht": "Badkamer",
    "Pepermunt en rozemarijn om wakker te worden": "Werkplek",
-@@ -353,6 +391,13 @@ export const ROOM_BUTTON_NL: Record<string, string> = {
+@@ -353,6 +394,13 @@ export const ROOM_BUTTON_NL: Record<string, string> = {
    "De hal": "Hal",
  };
  
