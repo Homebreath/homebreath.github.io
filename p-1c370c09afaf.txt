@@ -39,7 +39,7 @@ index 371ae56..c4ff158 100644
                <Switch
                  testID="care-show-on-home"
 diff --git a/frontend/src/care/WeekAtHome.tsx b/frontend/src/care/WeekAtHome.tsx
-index 9f5a10b..7c775a3 100644
+index 9f5a10b..9b02409 100644
 --- a/frontend/src/care/WeekAtHome.tsx
 +++ b/frontend/src/care/WeekAtHome.tsx
 @@ -9,7 +9,7 @@ import { Pressable, Text, View } from "react-native";
@@ -81,7 +81,7 @@ index 9f5a10b..7c775a3 100644
 -      </View>
 -      {today.map((t) => (
 +        <View style={styles.countRow}>
-+          <Text style={styles.count}>{today.length === 0 ? tr("Nothing today", "Niets voor vandaag") : today.length === 1 ? tr("1 task", "1 taak") : `${today.length} ${tr("tasks", "taken")}`}</Text>
++          <Text style={styles.count}>{today.length === 0 ? tr("Nothing today", "Geen taken") : today.length === 1 ? tr("1 task", "1 taak") : `${today.length} ${tr("tasks", "taken")}`}</Text>
 +          {isNL && today.length > 0 ? <Feather name={open ? "chevron-up" : "chevron-down"} size={16} color={CARE.muted} /> : null}
 +        </View>
 +      </Pressable>
@@ -167,7 +167,7 @@ index cd81169..d71afe8 100644
    ],
  };
 diff --git a/frontend/src/rooms.ts b/frontend/src/rooms.ts
-index a614fb1..ba9be98 100644
+index a614fb1..a6d1323 100644
 --- a/frontend/src/rooms.ts
 +++ b/frontend/src/rooms.ts
 @@ -373,12 +373,12 @@ const NL_ITEMS: Record<string, { title: string; teaser: string; body: string[] }
@@ -190,12 +190,12 @@ index a614fb1..ba9be98 100644
  };
  
 -export const ROOMS_INTRO: string[] = isNL ? ["Ken je dat gevoel dat je ineens zin hebt in andere kleuren in huis? Of dat je na een drukke week behoefte hebt aan een fijne geur en rustige muziek in de woonkamer? Met een kleine verandering kun je thuis al een heel andere sfeer creëren.", "Kijk eerst eens hoe de kamer op dit moment aanvoelt.", "Bij de geuren, kleuren, klanken en kristallen vind je deze vier sferen terug. Zo kun je zelf combineren wat bij jou en je huis past.\nBij Planten lees je welke planten zich in iedere kamer thuis voelen. De laatste twee pagina's gaan over de dingen waar je van houdt en natuurlijke materialen.", "Je vindt hier ideeën uit oude tradities, persoonlijke ervaringen en wetenschappelijk onderzoek. Bij de informatie staat vermeld wanneer die op onderzoek is gebaseerd. Probeer vooral uit wat je aanspreekt."] : ROOMS_INTRO_EN;
-+export const ROOMS_INTRO: string[] = isNL ? ["Ken je dat gevoel dat je ineens zin hebt in andere kleuren in huis? Of dat je na een drukke week behoefte hebt aan een fijne geur en rustige muziek in de woonkamer? Met een kleine verandering kun je thuis al een heel andere sfeer creëren.", "Kijk eerst eens hoe de kamer op dit moment aanvoelt.", "Bij de geuren, kleuren, klanken en kristallen vind je deze vier sferen terug. Zo kun je zelf combineren wat bij jou en je huis past.\nBij de planten lees je welke zich in iedere kamer thuis voelen. De laatste twee pagina's gaan over de dingen waar je van houdt en natuurlijke materialen.", "Je vindt hier ideeën uit oude tradities, persoonlijke ervaringen en wetenschappelijk onderzoek. Bij de informatie staat vermeld wanneer die op onderzoek is gebaseerd. Probeer vooral uit wat je aanspreekt."] : ROOMS_INTRO_EN;
++export const ROOMS_INTRO: string[] = isNL ? ["Ken je dat gevoel dat je ineens zin hebt in andere kleuren in huis? Of dat je na een drukke week behoefte hebt aan een fijne geur en rustige muziek in de woonkamer? Met een kleine verandering kun je thuis al een heel andere sfeer creëren.", "Kijk eerst eens hoe de kamer op dit moment aanvoelt.", "Bij de geuren, kleuren, klanken en kristallen vind je deze vier sferen terug. Zo kun je zelf combineren wat bij jou en je huis past.\nOok lees je welke planten zich in welke kamer thuis voelen. De laatste twee pagina's gaan over de dingen waar je van houdt en natuurlijke materialen.", "Je vindt hier ideeën uit oude tradities, persoonlijke ervaringen en wetenschappelijk onderzoek. Bij de informatie staat vermeld wanneer die op onderzoek is gebaseerd. Probeer vooral uit wat je aanspreekt."] : ROOMS_INTRO_EN;
  export const ROOMS_FOUR: string[] = isNL ? ["Gespannen of druk? Hier zou wat zachtheid fijn zijn.", "Onrustig of rommelig? De kamer kan wat meer houvast gebruiken.", "Bedompt of benauwd? Wat lucht en ruimte zijn hier welkom.", "Vlak of kleurloos? Wat leven in de kamer zou goed doen."] : ROOMS_FOUR_EN;
  export const ROOMS_ITEMS: RoomsItem[] = isNL
    ? ROOMS_ITEMS_EN.map((i) => (NL_ITEMS[i.key] ? { ...i, ...NL_ITEMS[i.key] } : i))
 diff --git a/frontend/src/thoughts.ts b/frontend/src/thoughts.ts
-index c2fc833..1f6c29c 100644
+index c2fc833..5c87b7d 100644
 --- a/frontend/src/thoughts.ts
 +++ b/frontend/src/thoughts.ts
 @@ -290,8 +290,8 @@ const NL_THOUGHTS: Record<string, { title: string; question: string; thought: st
@@ -204,7 +204,7 @@ index c2fc833..1f6c29c 100644
      question: "Hoe kijk je naar de dag die voor je ligt?",
 -    thought: "De zenleraar Yunmen zei ooit: ‘Elke dag is een goede dag.’ Daarmee bedoelde hij niet dat iedere dag prettig is, maar dat je een dag kunt ervaren zonder hem meteen als goed of slecht te beoordelen.\n\nAls je 's ochtends de gordijnen opendoet, heb je vaak binnen een paar seconden al een mening over het weer. Jammer, het regent. Of gelukkig, de zon schijnt.\n\nHoe zou het zijn om morgenochtend gewoon eerst te kijken?",
 -    things: ["Bedenk voordat je de gordijnen opendoet wat voor weer het zou kunnen zijn.", "Kijk naar buiten en let op drie dingen die je ziet, zonder er meteen iets van te vinden.", "Kijk de volgende ochtend op hetzelfde tijdstip uit hetzelfde raam. Wat is er veranderd?"],
-+    thought: "De zenleraar Yunmen zei ooit: ‘Elke dag is een goede dag.’ Hij had het over een dag ervaren zonder hem meteen als goed of slecht te beoordelen.\n\nAls je 's ochtends de gordijnen opendoet, heb je vaak binnen een paar seconden al een mening over het weer. Jammer, het regent. Of gelukkig, de zon schijnt.\n\nHoe zou het zijn om morgenochtend gewoon eerst te kijken?",
++    thought: "De zenleraar Yunmen zei ooit: ‘Elke dag is een goede dag.’ Hij bedoelde dat je een dag kunt ervaren zonder hem meteen als goed of slecht te beoordelen.\n\nAls je 's ochtends de gordijnen opendoet, heb je vaak binnen een paar seconden al een mening over het weer. Jammer, het regent. Of gelukkig, de zon schijnt.\n\nHoe zou het zijn om morgenochtend gewoon eerst te kijken?",
 +    things: ["Doe morgenochtend de gordijnen eens heel langzaam open. Wat valt je als eerste op?", "Kijk naar buiten en let op drie dingen die je ziet, zonder er meteen iets van te vinden.", "Kijk de volgende ochtend op hetzelfde tijdstip uit hetzelfde raam. Wat is er veranderd?"],
    },
    "tap": {
