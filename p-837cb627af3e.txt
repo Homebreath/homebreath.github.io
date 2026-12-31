@@ -1,0 +1,72 @@
+diff --git a/frontend/src/care/CareForHome.tsx b/frontend/src/care/CareForHome.tsx
+index 371ae56..c4ff158 100644
+--- a/frontend/src/care/CareForHome.tsx
++++ b/frontend/src/care/CareForHome.tsx
+@@ -1059,7 +1059,7 @@ export function CareForHome({
+             <View style={[s.showRow, { marginTop: 22 }]}>
+               <View style={{ flex: 1 }}>
+                 <Text style={[s.setHead, { marginTop: 0, marginBottom: 2 }]}>Toon op Home</Text>
+-                <Text style={[s.quiet, { fontSize: 14 }]}>Je huishoudelijke taken voor de komende zeven dagen.</Text>
++                <Text style={[s.quiet, { fontSize: 14 }]}>Je huishoudelijke taken van vandaag.</Text>
+               </View>
+               <Switch
+                 testID="care-show-on-home"
+diff --git a/frontend/src/care/WeekAtHome.tsx b/frontend/src/care/WeekAtHome.tsx
+index 9f5a10b..7c775a3 100644
+--- a/frontend/src/care/WeekAtHome.tsx
++++ b/frontend/src/care/WeekAtHome.tsx
+@@ -9,7 +9,7 @@ import { Pressable, Text, View } from "react-native";
+ 
+ import { fonts } from "@/src/fonts";
+ import { makeStyles } from "@/src/theme";
+-import { tr } from "@/src/i18n";
++import { isNL, tr } from "@/src/i18n";
+ 
+ import { CARE } from "./colors";
+ import { weekTasks } from "./week";
+@@ -23,7 +23,9 @@ export function WeekAtHome() {
+   const styles = useStyles();
+   // Re-read the clock now and then, so "tomorrow" becomes "today" without a restart.
+   const [now, setNow] = useState(Date.now());
+-  const [open, setOpen] = useState<Set<number>>(new Set()); // days you flipped from their start
++  // Today's tasks stay folded until you tap the row (Emjee 31 dec: not the whole list on Home).
++  // Dutch only for now; English keeps the open list until its own update.
++  const [open, setOpen] = useState(!isNL);
+   useEffect(() => {
+     const t = setInterval(() => setNow(Date.now()), 60000);
+     return () => clearInterval(t);
+@@ -35,11 +37,22 @@ export function WeekAtHome() {
+   return (
+     <View style={styles.card} testID="week-at-home">
+       <Text style={styles.label}>{houseName ? `${tr("THIS WEEK", "DEZE WEEK")} · ${houseName.toUpperCase()}` : tr("THIS WEEK AT HOME", "DEZE WEEK THUIS")}</Text>
+-      <View style={styles.dayRow}>
++      <Pressable
++        testID="week-today"
++        disabled={!isNL || today.length === 0}
++        onPress={() => setOpen((o) => !o)}
++        hitSlop={6}
++        accessibilityRole="button"
++        accessibilityState={{ expanded: open }}
++        style={styles.dayRow}
++      >
+         <Text style={styles.dayName}>{tr("Today", "Vandaag")}</Text>
+-        <Text style={styles.count}>{today.length === 0 ? tr("Nothing today", "Niets voor vandaag") : today.length === 1 ? tr("1 task", "1 taak") : `${today.length} ${tr("tasks", "taken")}`}</Text>
+-      </View>
+-      {today.map((t) => (
++        <View style={styles.countRow}>
++          <Text style={styles.count}>{today.length === 0 ? tr("Nothing today", "Niets voor vandaag") : today.length === 1 ? tr("1 task", "1 taak") : `${today.length} ${tr("tasks", "taken")}`}</Text>
++          {isNL && today.length > 0 ? <Feather name={open ? "chevron-up" : "chevron-down"} size={16} color={CARE.muted} /> : null}
++        </View>
++      </Pressable>
++      {(open ? today : []).map((t) => (
+         <Pressable key={t.id} onPress={() => router.push("/care" as never)} style={styles.row} testID={`week-task-${t.id}`}>
+           <Text style={styles.name}>{t.name}</Text>
+           <Text style={styles.room}>{t.room}</Text>
+@@ -66,6 +79,7 @@ const useStyles = makeStyles(() => ({
+   dayName: { color: CARE.ink, fontFamily: fonts.sansBold, fontSize: 16 },
+   viewRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderTopWidth: 1, borderTopColor: CARE.band, marginTop: 8, paddingTop: 12 },
+   viewText: { color: CARE.ink, fontFamily: fonts.sansBold, fontSize: 15 },
++  countRow: { flexDirection: "row", alignItems: "center", gap: 6 },
+   count: { color: CARE.muted, fontFamily: fonts.sans, fontSize: 14 },
+   name: { color: CARE.ink, fontFamily: fonts.serif, fontSize: 16, lineHeight: 22 },
+   room: { color: CARE.muted, fontFamily: fonts.sans, fontSize: 13, marginTop: 1 },
