@@ -92,9 +92,18 @@ index cd81169..9bdfa1c 100644
        }],
      },
 diff --git a/frontend/src/rooms.ts b/frontend/src/rooms.ts
-index a614fb1..a12e93c 100644
+index a614fb1..d32108b 100644
 --- a/frontend/src/rooms.ts
 +++ b/frontend/src/rooms.ts
+@@ -373,7 +373,7 @@ const NL_ITEMS: Record<string, { title: string; teaser: string; body: string[] }
+     body: [
+       "Een koel linnen laken in de zomer en een warme wollen plaid op de bank in de winter. Met natuurlijke materialen in huis beleef je ieder seizoen op een andere manier.",
+       "Ieder materiaal voelt anders aan. Denk maar aan het warme hout van een eettafel en het koele oppervlak van een stenen vensterbank.",
+-      "Veel natuurlijke materialen worden met de jaren alleen maar mooier. Linnen wordt zachter naarmate je het vaker wast en hout krijgt een diepere kleur. Een oude deurklink van messing glanst het meest op de plek waar iedereen hem vastpakt.",
++      "Veel natuurlijke materialen worden met de jaren alleen maar mooier. Linnen wordt zachter naarmate je het vaker wast en hout krijgt een diepere kleur. Aan een oude messing deurklink zie je vaak precies waar hij jarenlang is vastgepakt. Daar glanst hij het meest.",
+       "**Wol.** Warm en een beetje ruw. Tussen de vezels van wol zit lucht, waardoor het materiaal warmte vasthoudt. Wol dempt ook geluid. Met een wollen plaid over een stoel ziet de kamer er meteen wat knusser uit.",
+       "**Linnen.** Koel op je huid en na iedere wasbeurt wat zachter. Linnen laat lucht en vocht gemakkelijk door. Vooral tijdens warme zomernachten merk je hoe prettig het is om onder een linnen laken te slapen.",
+       "**Katoen.** Zacht, eenvoudig en luchtig. Als je katoen van de waslijn haalt, ruikt het naar buiten en voelt het nog wat stug aan. Tijdens het gebruik wordt het steeds zachter. Dat merk je vooral aan je handdoeken en kussenslopen.",
 @@ -484,7 +484,7 @@ export const ENTRY_KEY_NL: Record<string, string> = {
    "Iets wat met de hand is gemaakt": "Something handmade",
  };
